@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PoE2 Passive Tree &amp; Weapon DPS</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">PoE2 Tree <span>&amp; Weapon DPS</span></div>
+  <label>Class <select id="classSel"></select></label>
+  <label>Ascendancy <select id="ascSel"></select></label>
+  <div class="points" id="points"></div>
+  <input id="search" type="search" placeholder="Search nodes (name or stat)…" autocomplete="off">
+  <span id="searchCount" class="muted"></span>
+  <div class="spacer"></div>
+  <button id="btnAsc" title="Jump to the ascendancy tree">Ascendancy</button>
+  <button id="btnFit" title="Show the whole tree">Fit</button>
+  <button id="btnLink" title="Copy a link to this build">Copy link</button>
+  <button id="btnReset" class="danger" title="Clear allocated nodes">Reset</button>
+</header>
+
+<main class="layout">
+  <section class="treewrap">
+    <canvas id="tree"></canvas>
+    <div id="loading" class="loading">Loading tree…</div>
+    <div class="help">Click: allocate path · Click allocated: refund · Right-click allocated attribute / variant node: change choice · Drag: pan · Wheel: zoom</div>
+    <div id="tooltip" class="tooltip" hidden></div>
+  </section>
+
+  <aside class="side">
+    <div class="result" id="result">
+      <div class="dps"><span id="dps">0</span><small>DPS</small></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="treeShare" id="treeShare"></div>
+    </div>
+
+    <details open>
+      <summary>Weapon</summary>
+      <div class="pad">
+        <details class="paste">
+          <summary>Paste item from game (Ctrl+C on the weapon)</summary>
+          <textarea id="pasteText" rows="7" placeholder="Item Class: Two Hand Maces&#10;Rarity: Rare&#10;…"></textarea>
+          <button id="btnPaste">Read item</button>
+          <div id="pasteNotes" class="notes"></div>
+        </details>
+        <div class="grid2">
+          <label>Type <select id="wClass"></select></label>
+          <label>Base <select id="wBase"></select></label>
+        </div>
+        <div class="grid4" id="wBaseStats">
+          <label>Phys min <input type="number" id="bMin" min="0"></label>
+          <label>Phys max <input type="number" id="bMax" min="0"></label>
+          <label>Crit % <input type="number" id="bCrit" step="0.01" min="0"></label>
+          <label>APS <input type="number" id="bAps" step="0.01" min="0.1"></label>
+        </div>
+        <div id="finalNote" class="notes" hidden></div>
+        <label class="inline">Quality % <input type="number" id="wQuality" min="0" max="50"></label>
+        <h4>Modifiers <span class="muted">(top-tier roll shown as hint)</span></h4>
+        <div id="wMods" class="mods"></div>
+        <details class="nondps"><summary>Other weapon mods (no effect on hit DPS)</summary><ul id="nonDps"></ul></details>
+        <div class="weaponOut" id="weaponOut"></div>
+      </div>
+    </details>
+
+    <details open>
+      <summary>Skill</summary>
+      <div class="pad">
+        <div class="grid2">
+          <label>Attack damage (% of base) <input type="number" id="sEff" min="0" step="1" title="From the skill gem: 'Attack Damage: X% of base'"></label>
+          <label>Attack speed (% of base) <input type="number" id="sSpeed" min="1" step="1" title="Skill's attack speed multiplier, 100 if none"></label>
+        </div>
+        <label>Support / other "more" multipliers <input type="text" id="sMore" placeholder="e.g. 30, 25, -10"></label>
+        <h4>Skill tags <span class="muted">(which tree modifiers apply)</span></h4>
+        <div id="sTags" class="chips"></div>
+        <h4>Skill conversion of Physical damage</h4>
+        <div class="grid4">
+          <label>→ Lightning % <input type="number" id="cvLightning" min="0" max="100"></label>
+          <label>→ Cold % <input type="number" id="cvCold" min="0" max="100"></label>
+          <label>→ Fire % <input type="number" id="cvFire" min="0" max="100"></label>
+          <label>→ Chaos % <input type="number" id="cvChaos" min="0" max="100"></label>
+        </div>
+        <label>Extra modifiers from gear, jewels, gems (one per line, game wording)
+          <textarea id="extraMods" rows="4" placeholder="+40% to Critical Damage Bonus&#10;25% increased Attack Speed&#10;Gain 10% of Damage as Extra Fire Damage"></textarea>
+        </label>
+        <div id="extraNotes" class="notes"></div>
+      </div>
+    </details>
+
+    <details>
+      <summary>Enemy</summary>
+      <div class="pad grid3">
+        <label>Fire res % <input type="number" id="eFire"></label>
+        <label>Cold res % <input type="number" id="eCold"></label>
+        <label>Lightning res % <input type="number" id="eLightning"></label>
+        <label>Chaos res % <input type="number" id="eChaos"></label>
+        <label>Phys reduction % <input type="number" id="ePhys" title="From armour; 0 for a dummy"></label>
+        <label>Chance to hit % <input type="number" id="eHit" min="0" max="100" title="Your hit chance against this enemy"></label>
+      </div>
+    </details>
+
+    <details open>
+      <summary>Conditions <span class="muted" id="condCount"></span></summary>
+      <div class="pad">
+        <p class="muted small">Modifiers that only apply sometimes. Tick the ones that are true when you attack.</p>
+        <div id="conds" class="conds"></div>
+      </div>
+    </details>
+
+    <details>
+      <summary>Breakdown</summary>
+      <div class="pad" id="breakdown"></div>
+    </details>
+
+    <details>
+      <summary>Allocated modifiers</summary>
+      <div class="pad" id="modlist"></div>
+    </details>
+
+    <p class="foot muted small">Tree data: GGG poe2-skilltree-export, 1.0.0 preview. Weapon bases and mod rolls: poe2db (1.0 preview). Not affiliated with Grinding Gear Games.</p>
+  </aside>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
