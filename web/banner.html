@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- Renders the README banner from the real tree. Regenerate docs/banner.png with: node scripts/render_banner.mjs -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Banner</title>
+<style>
+  html, body { margin: 0; width: 1280px; height: 400px; overflow: hidden; background: #07080a; }
+  #wrap { position: absolute; left: 0; top: 0; width: 1280px; height: 400px; }
+  #shade { position: absolute; left: 0; top: 0; width: 1280px; height: 400px; pointer-events: none;
+    background: linear-gradient(90deg, #07080af2 0%, #07080ae0 34%, #07080a40 58%, #07080a00 75%),
+                radial-gradient(ellipse at 72% 50%, transparent 55%, #07080acc 100%); }
+  #text { position: absolute; left: 64px; top: 0; height: 400px; width: 600px; display: flex; flex-direction: column; justify-content: center;
+    font-family: "Segoe UI", system-ui, sans-serif; color: #e8e1d3; }
+  .kicker { font-size: 15px; letter-spacing: 4px; text-transform: uppercase; color: #b9a27a; margin-bottom: 14px; }
+  h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 58px; line-height: 1.04; color: #f1d9a6;
+    text-shadow: 0 2px 18px #000; }
+  h1 span { color: #e2b866; }
+  p { margin: 18px 0 0; font-size: 19px; line-height: 1.45; color: #c9c0ae; max-width: 520px; }
+  .rule { width: 120px; height: 2px; background: linear-gradient(90deg, #e2b866, transparent); margin-top: 22px; }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="tree"></canvas></div>
+<div id="shade"></div>
+<div id="text">
+  <div class="kicker">Path of Exile 2 · 1.0 passive tree</div>
+  <h1>Passive Tree &amp;<br><span>Weapon DPS</span></h1>
+  <p>Paste your weapon, plan your tree, and see how much damage every node adds before you spend the point.</p>
+  <div class="rule"></div>
+</div>
+<script type="module">
+import { Build } from './js/build.js';
+import { TreeView } from './js/tree.js';
+
+const tree = await (await fetch('data/tree.json')).json();
+const build = new Build(tree);
+build.setClass(tree.classes.findIndex((c) => c.name === 'Huntress'), 'Huntress3');
+const view = new TreeView(document.getElementById('tree'), tree, build);
+
+// light up a believable early path: the nearest few notables, then some ascendancy notables
+// (shortlist the 30 closest by distance first: a path search per candidate is slow)
+const pick = (filter, n) => {
+  const [sx, sy] = build.pos(build.asc && filter === ascF ? build.ascStartId() : build.startId());
+  const near = Object.keys(tree.nodes).filter(filter)
+    .map((id) => [id, Math.hypot(build.pos(id)[0] - sx, build.pos(id)[1] - sy)]).sort((a, b) => a[1] - b[1]).slice(0, 30)
+    .map(([id]) => [id, (build.pathTo(id) || []).length || Infinity]).sort((a, b) => a[1] - b[1]);
+  return near.slice(0, n).map(([id]) => id);
+};
+const mainF = (id) => tree.nodes[id].t === 'n' && !tree.nodes[id].asc && build.isVisible(id);
+const ascF = (id) => tree.nodes[id].t === 'n' && tree.nodes[id].asc === build.nodeAsc;
+for (const id of pick(mainF, 6)) build.allocate(id);
+for (const id of pick(ascF, 3)) build.allocate(id);
+
+await view.init();
+const s = 0.135;
+view.centerOn(-300 / s, 0, s);
+// wait for the ascendancy art (loaded on demand by the first draw), then draw once more
+view.draw();
+for (let i = 0; i < 100 && !view.atlas['background-' + build.cls.name.toLowerCase()]; i++) await new Promise((r) => setTimeout(r, 50));
+view.draw();
+window.__v = view;
+document.title = 'ready';
+</script>
+</body>
+</html>

@@ -1,3 +1,16 @@
+<p align="center">
+  <a href="https://pjcjonas.github.io/poe2-tree-calc/"><img src="docs/banner.png" alt="PoE2 Passive Tree & Weapon DPS" width="100%"></a>
+</p>
+
+<p align="center">
+  <a href="https://pjcjonas.github.io/poe2-tree-calc/"><img alt="Live demo" src="https://img.shields.io/badge/demo-live-e2b866?style=flat-square&logo=githubpages&logoColor=white"></a>
+  <a href="https://github.com/pjcjonas/poe2-tree-calc/actions/workflows/pages.yml"><img alt="Deploy to GitHub Pages" src="https://img.shields.io/github/actions/workflow/status/pjcjonas/poe2-tree-calc/pages.yml?branch=main&style=flat-square&label=deploy"></a>
+  <a href="https://github.com/grindinggear/poe2-skilltree-export"><img alt="Tree data: PoE2 1.0.0 preview" src="https://img.shields.io/badge/tree%20data-1.0.0%20preview-8a7a5a?style=flat-square"></a>
+  <a href="https://github.com/grindinggear/poe2-skilltree-export"><img alt="Based on grindinggear/poe2-skilltree-export" src="https://img.shields.io/badge/based%20on-grindinggear%2Fpoe2--skilltree--export-24292f?style=flat-square&logo=github"></a>
+  <img alt="Vanilla JS, no build step" src="https://img.shields.io/badge/vanilla%20JS-no%20build%20step-f7df1e?style=flat-square&logo=javascript&logoColor=black">
+  <a href="https://github.com/pjcjonas/poe2-tree-calc/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/pjcjonas/poe2-tree-calc?style=flat-square"></a>
+</p>
+
 # PoE2 Passive Tree & Weapon DPS
 
 An interactive Path of Exile 2 passive tree (1.0.0 preview data) with an attack DPS calculator.
@@ -5,7 +18,7 @@ You allocate nodes on the real tree, enter a weapon by hand or paste it from the
 
 **Live:** https://pjcjonas.github.io/poe2-tree-calc/
 
-Tree data and art come from Grinding Gear Games' [poe2-skilltree-export](https://github.com/grindinggear/poe2-skilltree-export). This is a fan tool and isn't affiliated with or endorsed by Grinding Gear Games.
+Built on Grinding Gear Games' official [**poe2-skilltree-export**](https://github.com/grindinggear/poe2-skilltree-export): see [Credits](#credits).
 
 ## Deploy
 
@@ -93,6 +106,12 @@ Assumptions to check against the game:
 ## Layout
 - `scripts/build_data.py`: slims `GAME_poe2_skilltree_export/data.json` into `web/data/tree.json` and copies the sprite atlases into `web/assets/`.
 - `data/weapon_bases.json`: weapon base types scraped from poe2db (1.0 preview), copied to `web/data/weapons.json`.
+- `web/banner.html` + `scripts/render_banner.mjs`: draws the README banner from the real tree. Run `node scripts/render_banner.mjs` with the dev server up to rewrite `docs/banner.png`.
 - `web/js/parse.js`: turns stat text into modifiers. `calc.js`: the damage maths. `build.js`: allocation and pathing. `tree.js`: the canvas renderer. `weapon.js`: weapon mod groups and the paste parser. `app.js`: the UI.
 
-Tree data and art: Grinding Gear Games' official poe2-skilltree-export. Weapon bases and mod rolls: poe2db.tw. This is a fan tool, not affiliated with GGG.
+## Credits
+
+- **Passive tree data and art:** [grindinggear/poe2-skilltree-export](https://github.com/grindinggear/poe2-skilltree-export), the official Path of Exile 2 passive tree export from Grinding Gear Games. This project was built on it: node positions, connections, stats, class and ascendancy overrides, sprite atlases and ascendancy illustrations all come from there. Star or watch that repo to follow tree updates, then rebuild the data as described in [Refresh the data](#refresh-the-data-after-a-ggg-update).
+- **Weapon bases and mod rolls:** [poe2db.tw](https://poe2db.tw/).
+
+Path of Exile 2 and its art are © Grinding Gear Games. This is a fan-made tool and isn't affiliated with or endorsed by Grinding Gear Games.
