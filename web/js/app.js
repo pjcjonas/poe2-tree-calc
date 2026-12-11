@@ -1,8 +1,11 @@
 import { Build } from './build.js';
 import { TreeView } from './tree.js';
 import { calculate, condKey } from './calc.js';
-import { cleanStat, parseStats, DMG_TYPES } from './parse.js';
+import { cleanStat, parseStats, DMG_TYPES, CHAR_STATS } from './parse.js';
 import { MOD_GROUPS, NON_DPS_MODS, emptyWeapon, parseItemText } from './weapon.js';
+import { GemDB, checkGroups, groupToCalc, emptyGroup } from './gems.js';
+import { DEFAULT_CHAR, characterSheet, questList, questMods } from './character.js';
+import { setupSkillsPage, renderSkillsPage, setupCharPage, renderCharPage } from './panels.js';
 
 const $ = (id) => document.getElementById(id);
 const fmt = (n, d = 0) => (Number.isFinite(n) ? n.toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: d }) : '–');
@@ -10,33 +13,44 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const BASE_TAGS = ['melee', 'projectile', 'area', 'strike', 'slam', 'totem'];
 const STORE_KEY = 'poe2-tree-calc-v1';
 
-let tree, weapons, build, view;
+let tree, weapons, build, view, gems, quests;
 const S = {
   weapon: null,
   skill: { eff: 100, speed: 100, more: '', tags: ['melee'], conv: { lightning: 0, cold: 0, fire: 0, chaos: 0 }, extra: '' },
   enemy: { fire: 0, cold: 0, lightning: 0, chaos: 0, phys: 0, hit: 100 },
   conds: [],
+  skills: { groups: [], main: 0, sel: 0 },
+  char: { ...DEFAULT_CHAR },
 };
-let extraMods = [];
+let extraMods = [];   // sidebar "extra modifiers" + character "other sources" + campaign rewards
+let gemMain = null;   // groupToCalc() of the main skill when it is an attack or spell
+let otherMods = [];
+let sheet = null;     // characterSheet() result
 
 // ---------------------------------------------------------------- startup
 async function main() {
-  [tree, weapons] = await Promise.all([
+  let gemData;
+  [tree, weapons, gemData] = await Promise.all([
     fetch('data/tree.json').then((r) => r.json()),
     fetch('data/weapons.json').then((r) => r.json()),
+    fetch('data/gems.json').then((r) => r.json()),
   ]);
+  gems = new GemDB(gemData, gemData.changes);
+  quests = questList(gemData);
   build = new Build(tree);
   view = new TreeView($('tree'), tree, build);
 
   const saved = readState();
   if (saved?.build && build.load(saved.build)) {
     Object.assign(S, { weapon: saved.weapon, skill: { ...S.skill, ...saved.skill }, enemy: { ...S.enemy, ...saved.enemy }, conds: saved.conds || [] });
+    if (saved.skills?.groups) S.skills = { main: 0, sel: 0, ...saved.skills, groups: saved.skills.groups.map((g) => ({ ...emptyGroup(), ...g })) };
+    if (saved.char) S.char = { ...DEFAULT_CHAR, ...saved.char };
   } else {
     build.setClass(tree.classes.findIndex((c) => c.name === 'Warrior'));
   }
   if (!S.weapon) S.weapon = emptyWeapon('Two_Hand_Maces', weapons.bases.Two_Hand_Maces.find((b) => b[0] === 'Giant Maul'));
 
-  window.__app = { view, build, tree, S }; // for debugging in the console
+  window.__app = { view, build, tree, S, gems }; // for debugging in the console
   await view.init();
   $('loading').remove();
   build.onChange = () => { saveState(); refresh(); view.invalidate(); };
@@ -50,9 +64,13 @@ async function main() {
   view.onRightClick = (id) => { if (build.cycleChoice(id)) showTooltip(id, lastPointer); };
 
   setupTopbar();
+  setupTabs();
   setupWeapon();
   setupSkill();
   setupEnemy();
+  const changed = () => { saveState(); refresh(); };
+  setupSkillsPage(gems, S, changed);
+  setupCharPage(S, quests, changed);
   syncAllInputs();
   refresh();
   const start = tree.nodes[build.startId()];
@@ -66,7 +84,7 @@ function readState() {
   } catch { /* fall through */ }
   try { return JSON.parse(localStorage.getItem(STORE_KEY)); } catch { return null; }
 }
-function stateBlob() { return { build: build.serialize(), weapon: S.weapon, skill: S.skill, enemy: S.enemy, conds: S.conds }; }
+function stateBlob() { return { build: build.serialize(), weapon: S.weapon, skill: S.skill, enemy: S.enemy, conds: S.conds, skills: S.skills, char: S.char }; }
 function saveState() { localStorage.setItem(STORE_KEY, JSON.stringify(stateBlob())); }
 
 // ---------------------------------------------------------------- top bar
@@ -98,6 +116,19 @@ function setupTopbar() {
   };
 }
 let searchIdx = -1;
+
+function setupTabs() {
+  const show = (tab) => {
+    document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === tab));
+    document.querySelectorAll('.pane').forEach((p) => { p.hidden = p.dataset.pane !== tab; });
+    if (tab === 'tree') view.resize();
+  };
+  document.querySelectorAll('#tabs button').forEach((b) => { b.onclick = () => show(b.dataset.tab); });
+  document.addEventListener('click', (ev) => {
+    const a = ev.target.closest('[data-goto]');
+    if (a) { ev.preventDefault(); show(a.dataset.goto); }
+  });
+}
 
 // Clicking a class start picks its class; clicking your own start again swaps to the other class sharing it.
 function switchToStart(id) {
@@ -264,14 +295,17 @@ function syncAllInputs() {
 // ---------------------------------------------------------------- calculation
 function context() {
   const wc = weapons.classes[S.weapon.cls] || { hands: 1, melee: true, tags: [] };
+  const tags = gemMain ? new Set(gemMain.skill.tags) : new Set(['attack', ...S.skill.tags]);
   return {
-    conds: new Set(S.conds), tags: new Set(S.skill.tags), weaponTags: wc.tags, hands: wc.hands, melee: wc.melee,
-    attrs: build.attributes(),
+    conds: new Set(S.conds), tags, weaponTags: wc.tags, hands: wc.hands, melee: wc.melee,
+    attrs: build.attributes(extraMods),
+    baseAccuracy: sheet ? sheet.accuracy : 0, // from level and Dexterity (character sheet)
   };
 }
 function skillInput() {
+  if (gemMain) return gemMain.skill;
   return {
-    effectiveness: S.skill.eff, speed: S.skill.speed,
+    kind: 'attack', effectiveness: S.skill.eff, speed: S.skill.speed,
     more: S.skill.more.split(/[,\s]+/).map(parseFloat).filter(Number.isFinite),
     conv: { physical: S.skill.conv },
   };
@@ -279,23 +313,72 @@ function skillInput() {
 function enemyInput() {
   return { res: { fire: S.enemy.fire, cold: S.enemy.cold, lightning: S.enemy.lightning, chaos: S.enemy.chaos }, physReduction: S.enemy.phys, hitChance: S.enemy.hit };
 }
-function run(mods) { return calculate(mods, S.weapon, skillInput(), enemyInput(), context()); }
+function run(mods) { return calculate(gemMain ? [...mods, ...gemMain.mods] : mods, S.weapon, skillInput(), enemyInput(), context()); }
 
 function currentMods(extraIds = [], without = new Set()) { return [...build.allMods(extraIds, without), ...extraMods]; }
 
+const lines = (t) => (t || '').split('\n').filter((l) => l.trim());
+
 function refresh() {
-  extraMods = parseStats(S.skill.extra.split('\n').filter((l) => l.trim())).map((m) => ({ ...m, nodeName: 'Extra' }));
+  // modifiers from outside the tree
+  otherMods = parseStats(lines(S.char.other)).map((m) => ({ ...m, nodeName: 'Other sources' }));
+  extraMods = [
+    ...parseStats(lines(S.skill.extra)).map((m) => ({ ...m, nodeName: 'Extra' })),
+    ...otherMods,
+    ...questMods(quests, S.char.quests),
+  ];
+  const attrs = build.attributes(extraMods);
+
+  // skills
+  const wc = weapons.classes[S.weapon.cls];
+  const checks = checkGroups(gems, S.skills.groups, { attrs, weaponLabel: wc?.label });
+  const calcs = S.skills.groups.map((g, i) => groupToCalc(gems, g, checks[i]));
+  const main = S.skills.groups[S.skills.main]?.enabled ? calcs[S.skills.main] : null;
+  gemMain = main && main.kind !== 'other' ? main : null;
+
+  // character sheet (also sets the passive point budget)
+  const treeMods = build.allMods();
+  const spiritUsed = checks.reduce((a, c, i) => a + (S.skills.groups[i].enabled ? c.spirit : 0), 0);
+  sheet = characterSheet({ level: S.char.level, resPenalty: S.char.resPenalty, treeMods, extraMods, attrs, constants: gems.d.constants, spiritUsed });
+  build.pointBudget = sheet.passiveBudget;
+
   const mods = currentMods();
   const r = run(mods);
   const noTree = run(extraMods);
+  renderSkillsPage(checks, calcs);
+  renderCharPage(sheet, otherMods);
+  renderGemSkillBox(checks);
   renderPoints();
   renderResult(r, noTree);
   renderWeaponOut(r);
   renderTags(mods);
-  renderConds(mods);
+  const all = gemMain ? [...mods, ...gemMain.mods] : mods;
+  renderConds(all);
   renderBreakdown(r);
-  renderModList(mods, r);
+  renderModList(all, r);
   renderExtraNotes();
+}
+
+function renderGemSkillBox(checks) {
+  const box = $('gemSkillBox');
+  const g = S.skills.groups[S.skills.main];
+  box.hidden = !gemMain;
+  $('manualSkill').hidden = !!gemMain;
+  if (!gemMain) {
+    const c = g && checks[S.skills.main];
+    $('manualSkill').querySelector('p').innerHTML = c?.gem
+      ? `Your main skill (${esc(c.gem.n)}) isn't an attack or spell hit, so these manual values are used. Change it on the <a href="#" data-goto="skills">Skills</a> tab.`
+      : 'No damaging skill gem is set as your main skill, so these manual values are used. Pick gems on the <a href="#" data-goto="skills">Skills</a> tab.';
+    return;
+  }
+  const c = checks[S.skills.main];
+  const sup = c.supports.filter((s) => s.ok).map((s) => s.gem.n);
+  const bad = c.supports.filter((s) => !s.ok).length + c.issues.length;
+  box.innerHTML = `Main skill: <b>${esc(c.gem.n)}</b> (level ${gemMain.level}${gemMain.setLabels.length > 1 ? `, ${esc(gemMain.setLabels[gemMain.setIdx])}` : ''}, ${gemMain.kind})
+    ${sup.length ? `<br>Supports: ${sup.map(esc).join(', ')}` : '<br>No supports'}
+    ${bad ? `<br><span class="warn" style="color:var(--red)">${bad} problem${bad > 1 ? 's' : ''}: see the Skills tab</span>` : ''}
+    <br><span class="muted">Skill tags: ${[...gemMain.skill.tags].map(esc).join(', ')}</span>
+    · <a href="#" data-goto="skills">Edit</a>`;
 }
 
 function renderPoints() {
@@ -307,13 +390,13 @@ function renderResult(r, noTree) {
   $('dps').textContent = fmt(r.dps);
   const a = build.attributes();
   $('kpis').innerHTML = [
-    ['Avg hit', fmt(r.avgHit)], ['Attacks/s', fmt(r.aps, 2)], ['Crit', fmt(r.critChance, 1) + '%'],
-    ['Crit bonus', '+' + fmt(r.critBonus) + '%'], ['Hit chance', fmt(r.hitChance) + '%'], ['Accuracy*', fmt(r.accuracy)],
+    ['Avg hit', fmt(r.avgHit)], [r.spell ? 'Casts/s' : 'Attacks/s', fmt(r.aps, 2)], ['Crit', fmt(r.critChance, 1) + '%'],
+    ['Crit bonus', '+' + fmt(r.critBonus) + '%'], ['Hit chance', fmt(r.hitChance) + '%'], ['Accuracy', fmt(r.accuracy)],
     ['Str', a.str], ['Dex', a.dex], ['Int', a.int],
   ].map(([k, v]) => `<div><span>${k}</span>${v}</div>`).join('');
   const gain = noTree.dps > 0 ? (r.dps / noTree.dps - 1) * 100 : 0;
   $('treeShare').innerHTML = `Without the tree: ${fmt(noTree.dps)} DPS · tree adds <b>${gain >= 0 ? '+' : ''}${fmt(gain, 1)}%</b>`
-    + ' · <span title="Accuracy from weapon + tree only; base accuracy from level is not included">*weapon + tree</span>';
+    ;
 }
 
 function renderWeaponOut(r) {
@@ -347,7 +430,7 @@ function renderTags(mods) {
 function renderConds(mods) {
   const map = new Map();
   for (const m of mods) {
-    if (!m.cond || m.stat === 'ignored' || m.stat === 'unknown') continue;
+    if (!m.cond || m.stat === 'ignored' || m.stat === 'unknown' || CHAR_STATS.has(m.stat)) continue;
     const k = condKey(m);
     if (!map.has(k)) map.set(k, []);
     map.get(k).push(m);
@@ -398,17 +481,17 @@ function renderBreakdown(r) {
     <table class="bd"><tr><th>Type</th><th>Base*</th><th>Gained</th><th>Inc</th><th>More</th><th>Hit</th><th>Enemy</th></tr>${rows}</table>
     <p class="muted small">*after skill effectiveness and conversion. Converted damage only uses modifiers of its new type.</p>
     <div class="kv">
-      <span>Increased attack speed</span><span>${fmt(S2.aspd)}%</span>
-      <span>More attack speed</span><span>×${fmt(S2.aspdMore, 2)}</span>
-      <span>Crit chance: (weapon ${fmt(r.weapon.crit, 2)}% + ${fmt(S2.critFlat, 2)}) × ${fmt(1 + S2.critInc / 100, 2)}</span><span>${fmt(r.critChance, 2)}%</span>
-      <span>Crit bonus: (100 + ${fmt(S2.critBonusFlat + r.weapon.critBonus)}) × ${fmt(1 + S2.critBonusInc / 100, 2)}</span><span>+${fmt(r.critBonus)}%</span>
+      <span>Increased ${r.spell ? 'cast' : 'attack'} speed</span><span>${fmt(S2.aspd)}%</span>
+      <span>More ${r.spell ? 'cast' : 'attack'} speed</span><span>×${fmt(S2.aspdMore, 2)}</span>
+      <span>Crit chance: (${r.spell ? 'skill' : 'weapon'} ${fmt(r.baseCrit, 2)}% + ${fmt(S2.critFlat, 2)}) × ${fmt(1 + S2.critInc / 100, 2)}${S2.critMore !== 1 ? ` × ${fmt(S2.critMore, 2)}` : ''}</span><span>${fmt(r.critChance, 2)}%</span>
+      <span>Crit bonus: (100 + ${fmt(S2.critBonusFlat + (r.spell ? 0 : r.weapon.critBonus))}) × ${fmt(1 + S2.critBonusInc / 100, 2)}${S2.critBonusMore !== 1 ? ` × ${fmt(S2.critBonusMore, 2)}` : ''}</span><span>+${fmt(r.critBonus)}%</span>
       <span>Crit multiplier on average</span><span>×${fmt(r.critMult, 3)}</span>
       <span>Penetration fire / cold / lightning</span><span>${S2.pen.fire} / ${S2.pen.cold} / ${S2.pen.lightning}%</span>
       <span>Avg hit before enemy</span><span>${fmt(r.avgHit)}</span>
       <span>Avg hit after enemy</span><span>${fmt(r.hitMitigated)}</span>
-      <span>DPS = hit × crit × hit chance × APS</span><span>${fmt(r.hitMitigated)} × ${fmt(r.critMult, 3)} × ${fmt(r.hitChance / 100, 2)} × ${fmt(r.aps, 2)}</span>
+      <span>DPS = hit × crit × hit chance × ${r.spell ? 'casts' : 'attacks'}/s</span><span>${fmt(r.hitMitigated)} × ${fmt(r.critMult, 3)} × ${fmt(r.hitChance / 100, 2)} × ${fmt(r.aps, 2)}</span>
     </div>
-    <p class="muted small">Not modelled: ailments (bleed, ignite, poison), dual wielding, gem levels, base accuracy from level, armour formula, charges and buffs unless entered as extra modifiers.</p>`;
+    <p class="muted small">Not modelled: ailments (bleed, ignite, poison), damage over time, minions, dual wielding, projectiles hitting more than once, the armour formula, charges and buffs unless entered as extra modifiers. Gem stats that aren't modelled are listed on the Skills tab.</p>`;
 }
 
 function renderModList(mods, r) {
@@ -416,7 +499,7 @@ function renderModList(mods, r) {
   const ctx = context();
   const groups = { counted: [], conditional: [], other: [] };
   for (const m of mods) {
-    if (m.stat === 'ignored' || m.stat === 'unknown' || m.stat === 'attr' || m.stat === 'attrAny') { groups.other.push(m); continue; }
+    if (m.stat === 'ignored' || m.stat === 'unknown' || m.stat === 'attr' || m.stat === 'attrAny' || CHAR_STATS.has(m.stat)) { groups.other.push(m); continue; }
     if (usedSet.has(m)) groups.counted.push(m);
     else groups.conditional.push(m);
   }
@@ -430,11 +513,11 @@ function renderModList(mods, r) {
   $('modlist').innerHTML = `
     <div class="modgroup"><h5>Counted (${groups.counted.length})</h5>${groups.counted.map((m) => row(m)).join('') || '<span class="muted small">None</span>'}</div>
     <div class="modgroup"><h5>Damage modifiers not active (${groups.conditional.length})</h5>${groups.conditional.map((m) => `<div class="modrow off"><span>${esc(m.raw)}</span><span class="src">${esc(why(m))}</span></div>`).join('') || '<span class="muted small">None</span>'}</div>
-    <div class="modgroup"><h5>Not used for attack damage (${groups.other.length})</h5>${groups.other.map((m) => row(m, true)).join('')}</div>`;
+    <div class="modgroup"><h5>Not used for hit damage (${groups.other.length})</h5>${groups.other.map((m) => row(m, true)).join('')}</div>`;
 }
 
 function renderExtraNotes() {
-  const unknown = extraMods.filter((m) => m.stat === 'unknown' || m.stat === 'ignored');
+  const unknown = extraMods.filter((m) => m.nodeName === 'Extra' && (m.stat === 'unknown' || m.stat === 'ignored'));
   $('extraNotes').innerHTML = unknown.length ? `<span class="warn">Not understood / not for attacks:</span> ${unknown.map((m) => `<code>${esc(m.raw)}</code>`).join(', ')}` : '';
 }
 

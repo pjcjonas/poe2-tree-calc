@@ -9,6 +9,11 @@
 <body>
 <header class="topbar">
   <div class="brand">PoE2 Tree <span>&amp; Weapon DPS</span></div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="tree" class="on">Tree</button>
+    <button data-tab="skills">Skills <span id="tabSkillsBadge" class="badge" hidden></span></button>
+    <button data-tab="char">Character</button>
+  </nav>
   <label>Class <select id="classSel"></select></label>
   <label>Ascendancy <select id="ascSel"></select></label>
   <div class="points" id="points"></div>
@@ -22,11 +27,57 @@
 </header>
 
 <main class="layout">
-  <section class="treewrap">
+  <section class="treewrap pane" data-pane="tree">
     <canvas id="tree"></canvas>
     <div id="loading" class="loading">Loading tree…</div>
     <div class="help">Click: allocate path · Click allocated: refund · Right-click allocated attribute / variant node: change choice · Drag: pan · Wheel: zoom</div>
     <div id="tooltip" class="tooltip" hidden></div>
+  </section>
+
+  <section class="pane page" data-pane="skills" hidden>
+    <div class="skills">
+      <div class="glist">
+        <h3>Skills <span class="muted small" id="groupCount"></span></h3>
+        <div id="groups"></div>
+        <button id="btnAddGroup">+ Add skill</button>
+        <div class="rules muted small">
+          <b>Socketing rules</b>
+          <ul>
+            <li>Up to 9 skills, each with up to 5 support sockets.</li>
+            <li>A support only fits skills with matching skill types.</li>
+            <li>One support per category in a skill (e.g. Brutality I and II can't share a skill).</li>
+            <li>A Lineage support can only be used once across all skills.</li>
+            <li>Skill gems need enough attributes for their level.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="gedit" id="gedit"></div>
+    </div>
+    <p class="foot muted small" id="gemSource"></p>
+  </section>
+
+  <section class="pane page" data-pane="char" hidden>
+    <div class="charpage">
+      <div class="charcol">
+        <h3>Character</h3>
+        <div class="grid2">
+          <label>Level <input type="number" id="cLevel" min="1" max="100"></label>
+          <label>Resistance penalty
+            <select id="cResPen"><option value="0">None (early campaign)</option><option value="-60">−60% (after the campaign)</option></select>
+          </label>
+        </div>
+        <div id="sheet" class="sheet"></div>
+        <h4>Other sources <span class="muted">(gear, jewels, buffs: one stat per line, game wording)</span></h4>
+        <textarea id="cOther" rows="8" placeholder="+80 to maximum Life&#10;+35% to Fire Resistance&#10;+20 to Strength&#10;+30 to Spirit&#10;25% increased Attack Speed"></textarea>
+        <div id="cOtherNotes" class="notes"></div>
+      </div>
+      <div class="charcol">
+        <h3>Campaign rewards <span class="muted small" id="questCount"></span></h3>
+        <p class="muted small">Tick the rewards you have. Passive points raise your passive limit. The list is from Path of Building and is still the 0.5 campaign; 1.0 may differ.</p>
+        <div class="qbtns"><button id="qAll">All</button><button id="qNone">None</button></div>
+        <div id="quests" class="quests"></div>
+      </div>
+    </div>
   </section>
 
   <aside class="side">
@@ -67,6 +118,9 @@
     <details open>
       <summary>Skill</summary>
       <div class="pad">
+        <div id="gemSkillBox" class="gemskill" hidden></div>
+        <div id="manualSkill">
+        <p class="muted small">No damaging skill gem is set as your main skill, so these manual values are used. Pick gems on the <a href="#" data-goto="skills">Skills</a> tab.</p>
         <div class="grid2">
           <label>Attack damage (% of base) <input type="number" id="sEff" min="0" step="1" title="From the skill gem: 'Attack Damage: X% of base'"></label>
           <label>Attack speed (% of base) <input type="number" id="sSpeed" min="1" step="1" title="Skill's attack speed multiplier, 100 if none"></label>
@@ -80,6 +134,7 @@
           <label>→ Cold % <input type="number" id="cvCold" min="0" max="100"></label>
           <label>→ Fire % <input type="number" id="cvFire" min="0" max="100"></label>
           <label>→ Chaos % <input type="number" id="cvChaos" min="0" max="100"></label>
+        </div>
         </div>
         <label>Extra modifiers from gear, jewels, gems (one per line, game wording)
           <textarea id="extraMods" rows="4" placeholder="+40% to Critical Damage Bonus&#10;25% increased Attack Speed&#10;Gain 10% of Damage as Extra Fire Damage"></textarea>
@@ -118,7 +173,7 @@
       <div class="pad" id="modlist"></div>
     </details>
 
-    <p class="foot muted small">Tree data: GGG poe2-skilltree-export, 1.0.0 preview. Weapon bases and mod rolls: poe2db (1.0 preview). Not affiliated with Grinding Gear Games.</p>
+    <p class="foot muted small">Tree data: GGG poe2-skilltree-export, 1.0.0 preview. Gems: Path of Building (pre-1.0 numbers, 1.0 changes flagged from poe2db). Weapon bases and mod rolls: poe2db (1.0 preview). Not affiliated with Grinding Gear Games.</p>
   </aside>
 </main>
 <script type="module" src="js/app.js"></script>

@@ -1,0 +1,944 @@
+{
+ "source": "https://poe2db.tw/us/Version_1.0.0",
+ "changes": {
+  "Accelerated Growth II": [
+   "Has been renamed to Malignant Growth. The triggered explosion no longer Blind Enemies on hit, now has an explosion radius of 2.5 metres (previously 1.8 metres), and the explosion now occurs after 3 seconds (previously 1.2). It now deals 5 to 7 Physical Damage at level 1, scaling up to 225 to 338 at level 20 (previously 4 to 6, scaling up to 111 to 167)."
+  ],
+  "Acrimony": [
+   "Now has a Cost Multiplier of 120% (previously 110%). It now grants Enemies affected by non-Ailment Damage over time from Supported Skills have 100% reduced Life regeneration rate (previously 50%), and Supported Skills deal 20% more non-Ailment Damage over Time."
+  ],
+  "Adhesive Grenades I": [
+   "No longer has Supported Grenade Skills deal 10% Less Damage."
+  ],
+  "Adhesive Grenades II": [
+   "Now additionally grants Grenades fired by Supported Skills deal 10% more Damage for each Second they've been stationary, up to a maximum of 40%."
+  ],
+  "Admixture": [
+   "Can no longer be obtained."
+  ],
+  "Ailith's Chimes": [
+   "Now grants a Power Charge when expending Combo (previously 25% Surpassing Chance per Combo expended)."
+  ],
+  "Alchemist's Boon": [
+   "Is now a Tier 4 Persistent Buff Gem (previously Tier 14). It now Grants 0.40-0.67 Flask Charges Gained Per Second at levels 4-20 (previously 0.22–0.23). Quality now provides +0.10 Flask Charges Gained per second at 20% (previously +0.03)."
+  ],
+  "Alignment I": [
+   ", II, and III:Can no longer be obtained."
+  ],
+  "Amanamu's Tithe": [
+   "No longer has a 50% chance to grant an Abyssal Modifier when a minion from supported skills dies. Now instead grants an Abyssal Modifier for 20 seconds when you cull and enemy with supported skills. Maximum 1 Abyssal Monster Modifier Gained this Way (previously 3). Now requires level 65 (previously 25)."
+  ],
+  "Ammo Conservation III": [
+   "Has been renamed to Measured Ammo Conservation, and now grants Bolts Fired by Supported Crossbow Attacks have 35% chance to not expend Ammunition (previously 25%)."
+  ],
+  "Ancestral Warrior Totem": [
+   "Now has 6% increased Attack Speed per Active Totem (previously 50% increased Totem Life).",
+   "No longer has a Mana cost to place."
+  ],
+  "Arc": [
+   "Projectiles deal 2% more Damage with Hits for each remaining Chain (previously 3%).",
+   "Now deals 3-59 Lightning Damage at Gem level 5 (previously 2-39), scaling up to 31-585 Lightning damage at Gem level 20 (previously 20-386), and now deals 100% more Damage when Lightning Infused (previously 200%)."
+  ],
+  "Arcane Surge": [
+   "Now grants you Arcane Surge after spending 40% of your maximum Mana on Supported Skills (previously 100% of your maximum Mana). It also now grants you Arcane Surge for the default duration of 8 seconds (previously 10)."
+  ],
+  "Arctic Armour": [
+   "Now has 5% increased Armour per Stage (previously 20%).",
+   "No longer deals Cold Damage per Stage. Now deals 164 to 246 Cold Damage at gem level 20 (previously 101 to 152 per Stage), has 300% more Magnitude of Chill Inflicted (previously 100%), and 200% more Freeze Buildup (previously 100%)."
+  ],
+  "Armour Break I": [
+   ", II, III:Can no longer be obtained. Existing gems now grant the same benefit as Break Endurance, and now have the same family as Break Endurance."
+  ],
+  "Armour Breaker": [
+   "Now has an Attack Speed of 100% of Base (previously 80%), and now has 0.15 seconds Added Attack Time. Now has 30% more Attack Speed while Dual Wielding (previously 40%), and no longer has +0.2 metres to Melee Strike Range. Quality now grants Breaks 0-20% more Armour (previously 0-20% increased)."
+  ],
+  "Armour Explosion": [
+   "Now deals 75-365% Attack Damage at levels 1-20, copying its parent Gem level (previously 30% of default Attack Damage), and now has an Explosion radius of 1.6 metres (previously 1.4)."
+  ],
+  "Astral Projection": [
+   "No longer has Supported Skills have 25% Less Area of Effect."
+  ],
+  "Atziri's Allure": [
+   "No longer has Supported Skills have 20% Less Curse Effect."
+  ],
+  "Ball Lightning": [
+   "Now has +10% chance to fire 8 additional Projectiles in a circle (previously 30% less Projectile Speed).",
+   "Now deals 2-35 Lightning Damage at Gem level 11 (previously 2-33), scaling up to 6-119 Lightning Damage at Gem level 20 (previously 6-105). Now has 500% more chance to Shock (previously 375%)."
+  ],
+  "Barbs III": [
+   "Can no longer be obtained."
+  ],
+  "Barrage": [
+   "Now has 10% Chance to not Remove Charges on use (previously 20%)."
+  ],
+  "Battershout": [
+   "Now also has a flat Physical Damage component that scales with the level of the socketed Skill gem, dealing 215 to 322 Physical Damage at level 20. Now has a Critical Hit Chance of 5% (previously none)."
+  ],
+  "Behead I": [
+   "Now grants Killing Blows from Supported Strike Skills against Rare Monsters grant one of their Modifiers for 30 seconds (previously 20)."
+  ],
+  "Berserk": [
+   "Now has +5 to Maximum Rage (previously +8)."
+  ],
+  "Bhatair's Vengeance": [
+   "Can now support Skills you use or Trigger yourself (previously only those you use yourself)."
+  ],
+  "Bidding III": [
+   "Has been renamed to Master's Will."
+  ],
+  "Bind Spectre": [
+   "The Spirit required to summon spectres has been reduced by up to 35% for monsters with lower life and damage, scaling to no change for monsters with very high life and damage."
+  ],
+  "Biting Frost I": [
+   "No longer has Supported Skills deal 20% more damage to Frozen Unique Enemies."
+  ],
+  "Biting Frost II": [
+   "No longer has Supported Skills deal 20% more damage to Frozen Unique Enemies."
+  ],
+  "Bleed I": [
+   ", II, III, and IV:Can no longer be obtained."
+  ],
+  "Blind I": [
+   "Has been renamed to Surprise Attack, and now grants Supported Skills Blind full life Enemies on Hit (previously Supported Skills Blind Enemies on Hit)."
+  ],
+  "Blind II": [
+   "Has been renamed to Blinding Potency. It no longer has Supported Skills Blind Enemies on Hit, and now has Blind inflicted with Supported Skills has 40% Increased Effect (previously 20%)."
+  ],
+  "Blindside": [
+   "Can no longer be obtained."
+  ],
+  "Blood Hunt": [
+   "Now has 0.15 seconds Added Attack Time (previously 0.15 seconds Total Attack Time)."
+  ],
+  "Bone Cage": [
+   "Now has 20% more Area of Effect (previously 40% more magnitude of Bleeding inflicted)."
+  ],
+  "Bone Offering": [
+   "The Explosion now correctly scales with Area modifiers.",
+   "Shielded Minions absorb the first Hit dealing over 5% of their Maximum Life (previously 25%), with the goal of making it much easier to trigger the effect. Shielded Minions also now take 30% less Damage for 1 second after the shield is lost."
+  ],
+  "Boneshatter": [
+   "Now has 20% more Area of Effect (previously +2m to Radius).",
+   "Now grants Endurance Charges when it Stuns Enemies. Stunning Normal and Magic Monsters grants 1 Endurance Charge, Rare Monsters grant 2 Endurance Charges, and Unique Monsters grant 3 Endurance Charges. Quality now provides 20% more Physical Damage at 20% Quality (previously 20% increased Attack Speed). Now has an Attack Speed of 100% of Base (previously 60%), and now has 0.45 seconds Added Attack Time. No longer has +0.2 metres to Melee Strike Range."
+  ],
+  "Bonestorm": [
+   "Now has 60% more Impale Magnitude (previously 20% chance to not remove Charges on use)."
+  ],
+  "Bounty II": [
+   "Can no longer be obtained."
+  ],
+  "Brambleslam": [
+   "The Triggered Skill no longer has Attack Damage of this skill is 35% of Default Attack Damage, instead now scaling with the level of the Supported Skill, dealing 50-109% Weapon Damage at level 20."
+  ],
+  "Break Endurance": [
+   "Has been re-enabled. It now grants 10% Surpassing Chance to gain an Endurance Charge per Power of enemies Fully Armour Broken by Supported Skills."
+  ],
+  "Break Posture": [
+   "Can once again be obtained."
+  ],
+  "Brittle Armour": [
+   "Now also has Fully Broken Armour you inflict with Supported Skill also increases Cold Damage Taken from Hits."
+  ],
+  "Brutality I": [
+   "Now grants Gain 25% of Damage as Extra Physical Damage, and Deal 50% less Elemental Damage (previously Deal 25% More Physical Damage, Deal no Elemental Damage, and Deal no Chaos Damage)."
+  ],
+  "Brutality II": [
+   "Now grants Gain 30% of Damage as Extra Physical Damage, and Deal 50% less Elemental Damage (previously Deal 30% More Physical Damage, Deal no Elemental Damage, and Deal no Chaos Damage)."
+  ],
+  "Brutality III": [
+   "Has been renamed to Pure Brutality. It no longer grants Hits with Supported Skills have 20% chance to ignore Enemy Physical Damage reduction."
+  ],
+  "Brutus' Brain": [
+   "Can no longer be obtained."
+  ],
+  "Caltrops": [
+   "The Triggered Skill no longer has Attack Damage of this skill is 75% of Default Attack Damage, instead now scaling with the level of the Supported Skill, dealing 75-234% of Weapon Damage at level 20."
+  ],
+  "Cast on Critical": [
+   "Now has Buff grants 10% Increased Critical Hit Chance (previously 20%).",
+   "Removed a hidden multiplier resulting in more energy generated than intended."
+  ],
+  "Cast on Elemental Ailment": [
+   "Gaining Energy from Igniting is now correctly modified by the percentage of the enemy's Ailment Threshold the Ignite will deal. The result of this change is that modifying your ignite duration and magnitude will now generate more energy."
+  ],
+  "Catalysing Elements": [
+   "Triggered skill now has a cooldown of 0.5 seconds at all levels (previously 1 second),  and now deals 25% more damage at level 1 and has greater damage growth at subsequent levels."
+  ],
+  "Catharsis": [
+   "Can no longer be obtained, existing versions of this gem will be deleted upon logging in."
+  ],
+  "Chaos Attunement": [
+   "No longer grants Supported Skills deal 50% less non-Chaos Damage. It now grants Supported Skills Gain 20% of Damage as extra Chaos Damage (previously 25%)."
+  ],
+  "Cold Exposure": [
+   "Now grants Supported Skills inflict Exposure for 8 seconds on inflicting Freeze (previously on Critical Hit with Cold Damage)."
+  ],
+  "Cold Penetration": [
+   "Can no longer be obtained, existing items have been converted into the new Elemental Penetration Support."
+  ],
+  "Combo Finisher I": [
+   "Now grants Supported Skills lose Combo if they generate no Combo for 6 seconds (previously 4), Supported Skills deal 40% More Damage (previously 25%), and Supported Skills Require 6 Combo to use (previously 3)."
+  ],
+  "Combo Finisher II": [
+   "Now grants Supported Skills deal 50% More Damage (previously 40%), and Supported Skills Require 8 Combo to use (previously 5)."
+  ],
+  "Comet": [
+   "No longer has +1 second to Total Cast Time. It now has 2.4 seconds Base Cast Time (previously 1 second)."
+  ],
+  "Commiserate": [
+   "Can no longer be obtained."
+  ],
+  "Contagion": [
+   "Now has 20% more Area of Effect (previously 50%).",
+   "Now spreads each Poison affecting the killed target to one enemy in range, rather than spreading each of them to all enemies. The poisons will each be spread to a different enemy if possible. Now has Inflicts 1-47 Decay per second at Gem levels 1 to 20.",
+   "Now spreads each Poison affecting the killed target to one enemy in range, rather than spreading each of them to all enemies. The poisons will each be spread to a different enemy if possible. Spreading behaviour for other Chaos damage over time debuffs is unchanged. Now has Inflicts 1-47 Decay per second at Gem levels 1 to 20."
+  ],
+  "Controlled Destruction": [
+   "Now grants Supported Spells deal 30% More Hit Damage (previously 25%)."
+  ],
+  "Convalescence": [
+   "No longer available on the Witch page of the Spirit gemcutting menu."
+  ],
+  "Cooldown Recovery I": [
+   "Now grants Supported Skills have 30% Increased Cooldown Recovery rate (previously 25%)."
+  ],
+  "Cooldown Recovery II": [
+   "Now grants Supported Skills have 40% Increased Cooldown Recovery rate (previously 30%)."
+  ],
+  "Corrosion": [
+   "Now Breaks Armour equal to 30% of Poison Damage (previously 80%)."
+  ],
+  "Crackling Barrier": [
+   "Can no longer be obtained."
+  ],
+  "Crater": [
+   "The Triggered Skill no longer has Attack Damage of this skill is 35% of Default Attack Damage, instead now scaling with the level of the Supported Skill, dealing 50-109% Weapon Damage at level 20. Fissures now last for 10 seconds (previously 6)."
+  ],
+  "Crazed Minions": [
+   "Now grants Supported Minions deal 40% More Damage if they have revived Recently (previously 30%), and now has a Cost Multiplier of 100% (previously 115%)."
+  ],
+  "Creeping Chill": [
+   "Now deals Cold damage per second based on the level of the supported skill, dealing 9.7-469.6 Cold Damage per second at gem levels 1-20."
+  ],
+  "Crescendo II": [
+   "Now grants Attacks with Supported Skills that are not Final Strikes have 25% increased Attack Speed (previously 15% more Attack Speed)."
+  ],
+  "Crescendo III": [
+   "Has been renamed to Ancestral Crescendo."
+  ],
+  "Cull The Weak": [
+   "Now strikes additional targets on successfully culling an enemy."
+  ],
+  "Dark Effigy": [
+   "Mana cost has been reduced by 70%."
+  ],
+  "Deadly Resolve": [
+   "Now has 90-438% Attack Damage at gem levels 1-20 (previously 90-367%)."
+  ],
+  "Decaying Hex": [
+   "Profane Decay now instead applies a non-damaging Debuff that inflicts Decay over Time (previously dealt Chaos Damage over Time)."
+  ],
+  "Delayed Reaction": [
+   "Now grants Hazards with no duration a Base Duration of 2 seconds."
+  ],
+  "Derange": [
+   "No longer has Supported Skills gain an Energy Shield cost equal to your Intelligence, or Supported Skills deal 8% more non-Ailment Damage over time per 100 Intelligence. It now has Supported Skills Gain 100% of Mana Cost as Extra Energy Shield Cost, and Supported Skills deal 30% more non-Ailment Damage over time. It can now also support Channelled Skills."
+  ],
+  "Despair": [
+   "Now has 20% more Area of Effect (previously 50% reduced mana cost)."
+  ],
+  "Detonating Arrow": [
+   "Base Mana cost has been reduced by 20%."
+  ],
+  "Disengage": [
+   "Now has 0.2 seconds Added Attack Time (previously 0.2 seconds Total Attack Time)."
+  ],
+  "Double Barrel I": [
+   "and II:Now have a Cost Multiplier of 100% (previously 110%)."
+  ],
+  "Double Barrel III": [
+   "Now has a Cost Multiplier of 100% (previously 110%). No longer has Supported Skills Reload automatically when Heavy Stunning an Enemy with them, or Supported Skills have 20% Less Reload Speed."
+  ],
+  "Dreamer's Knell": [
+   "The Triggered Skill no longer has Attack Damage of this skill is 40% of Default Attack Damage, instead now scaling with the level of the Supported Skill, dealing 40-125% of Weapon Damage at level 20."
+  ],
+  "Earthquake": [
+   "No longer has 100% increased magnitude of Jagged Ground it creates. The delay before Earthquake's Jagged Ground erupts is now a detonation time rather than a skill effect duration. Earthquake is no longer restricted from creating Jagged Ground on top of an existing patch. Now has an Attack Speed of 100% of Base (previously 75%), and now has 0.2 seconds Added Attack Time."
+  ],
+  "Earthshatter": [
+   "Earthshatter's Spikes have been renamed to Earthen Pillars. Now has a maximum of 6-9 Earthen Pillars at levels 7-20 (previously 6 at all levels), and has a base Duration of 8 seconds (previously 6).Now has an Attack Speed of 100% of Base (previously 80%), and now has 0.1 seconds Added Attack Time. Now has a step forward when attacking, similar to Volcanic Fissure."
+  ],
+  "Electrocute": [
+   "No longer has Supported Skills cannot inflict Shock."
+  ],
+  "Electrocuting Arrow": [
+   "Now has \"Hits against Targets with Attached Rods gain 20% of Damage as Extra Lightning Damage\" by default."
+  ],
+  "Elemental Armament III": [
+   "Has been reworked, and renamed to Elemental Conflux. It now grants Supported Skills 20% deal more Elemental Attack damage, Cannot inflict Elemental Ailments, and Deal 5% more Attack Damage for each Elemental Ailment on Enemies they Hit."
+  ],
+  "Elemental Discharge": [
+   "No longer deals Damage based off a percentage of your Intelligence, it now has Spell Damage scaling based on the level of the gem it supports."
+  ],
+  "Elemental Sundering": [
+   "Now has Attack Speed is 80% of base (previously 55%). Cold Pulse no longer has 50% More damage for pulses originating from a Unique Enemy."
+  ],
+  "Elemental Weakness": [
+   "Now has a Duration of 8.4-9 seconds at Gem levels 7-20 (previously 6.4-7.4)."
+  ],
+  "Ember Fusillade": [
+   "Now has 40% less Duration and 25% less Damage (previously 40% reduced Duration and 20% less Cast Speed)."
+  ],
+  "Embitter": [
+   "Now has a Cost Multiplier of 100% (previously 120%)."
+  ],
+  "Empowered Sparks I": [
+   "Has been renamed to Charged Sparks. Generating a Power Charge with Supported Skills now provides a buff that causes your next 3 Spell casts to Trigger Charged Sparks (previously Empowered 3 Attacks). It can no longer consume Cold-Infusions to Infuse Charged Sparks."
+  ],
+  "Empowered Sparks II": [
+   "Has been renamed to Polar Sparks, and been reworked. Generating a Power Charge with Supported Skills now provides a buff that causes your next 3 Spell casts to Trigger Polar Sparks."
+  ],
+  "Enduring Impact I": [
+   "Has been reworked, it now grants +10% Surpassing Chance to gain an Endurance Charge per enemy Power on Heavily Stunning with Supported Skills."
+  ],
+  "Enduring Impact II": [
+   "Has been reworked, it now grants +15% Surpassing Chance to gain an Endurance Charge per enemy Power on Heavily Stunning with Supported Skills."
+  ],
+  "Enfeeble": [
+   "Now has 20% more Area of Effect (previously 50% reduced mana cost).",
+   "Now has a Duration of 8-9 seconds at Gem levels 3-20 (previously 6.2-7.4)."
+  ],
+  "Eonyr's Thunder": [
+   "The triggered Explosion Voltaic Fulmination no longer has a cooldown, and no longer scales with the level of the parent gem. It now also mentions that it cannot Contribute to Electrocution Buildup, as this was previously not explicitly described. Now deals Lightning Damage equal to 15% of Corpse's Maximum Life (previously 5-14%), and has an Explosion radius of 2 metres (previously 1.5-2.1)."
+  ],
+  "Escape Shot": [
+   "Now has 0.4 seconds Added Attack Time (previously 0.4 seconds Total Attack Time). Travel distance reduced by 15%. Now has a minimum use time of 0.5 seconds. Ice Fragments now deal 60-245% damage (previously 60-187%)."
+  ],
+  "Essence Drain": [
+   "Damage over time deals 16.5-454.8 Chaos Damage per second from levels 3-20 (previously 19.3-443.5). This continues to scale stronger with higher levels, for example at level 30 it now deals 2368.1 Chaos Damage per second (previously 1955.8).",
+   "Now deals 7.8-454.8 Chaos Damage Per Second at gem levels 3-20 (previously 9.2-443.5 Chaos Damage Per Second). Now has inflicts 8.3-227.4 Decay Per Second at gem levels 3-20."
+  ],
+  "Eternal Flame I": [
+   "No longer has 25% less Flammability Magnitude. It now has 75% increased duration of Ignites on Enemies (previously 100%)."
+  ],
+  "Eternal Flame III": [
+   "Has been renamed to Inferno, and no longer shares the same Support gem category as Eternal Flame."
+  ],
+  "Excise": [
+   "Can no longer be obtained."
+  ],
+  "Execrate": [
+   "Can no longer be obtained."
+  ],
+  "Expanse": [
+   "Now has Supported Skills have 100% increased Area of Effect (previously 50%). Additionally it now has the Increased Area of Effect Support Family. Existing characters may need to adjust their Support Gems if another Support in the Increased Area of Effect Family is socketed, due to it being an invalid Support Gem combination as result of this change."
+  ],
+  "Exploit Weakness": [
+   "Now has a Cost Multiplier of 120% (previously 130%)."
+  ],
+  "Explosive Spear": [
+   "Now has Gain 25% of damage as Extra Fire Damage (previously 20% chance to not remove Charges on use).",
+   "Frenzy Charged variant now deals 200-817% damage at Gem levels 1-20 (previously 200-724%), and has 100% more Ignite Magnitude (previously 100% increased Ignite Magnitude)."
+  ],
+  "Eye of Winter": [
+   "Now has Projectiles have 20% chance to return to you (previously 50%).",
+   "Now deals 9-13 Cold Damage at Gem level 13 (previously 16-24), scaling up to 22-32 Cold damage at Gem level 20 (previously 40-59). Now fires 20 Shard Projectiles per second (previously 30), Gains 50% of damage as extra Damage of the corresponding type when passing over an Elemental Ground Effect or Orb (previously 100%), and has a Cast Time of 2 seconds (previously 1.4 seconds). Each use of this Skill deals 400% more damage with its first Hit against each enemy (previously 900%)."
+  ],
+  "Fan The Flames": [
+   "Now has 10 cooldown charges (previously 5), and gains a cooldown charge every 0.2 seconds (previously 0.5)."
+  ],
+  "Feeding Frenzy II": [
+   "Now grants Minions from Supported Skills deal 35% more Damage (previously 30%), and Minions from Supported Skills take 30% more Damage (previously 15%)."
+  ],
+  "Fire Penetration II": [
+   "Can no longer be obtained."
+  ],
+  "Fireball": [
+   "Now deals 16-24 Fire Damage at Gem level 3 (previously 15-22), scaling up to 266-399 Fire damage at Gem level 20 (previously 224-336)."
+  ],
+  "Firestorm": [
+   "Now deals 37-56 Fire Damage at Gem level 11 (previously 31-47), scaling up to 133-200 Fire damage at Gem level 20 (previously 111-167). Ice Bolts now deal 32-48 Cold Damage at Gem level 11 (previously 27-40), scaling up to 114-171 Cold damage at Gem level 20 (previously 95-143), and Lightning Bolts now deal 5-101 Lightning Damage at Gem level 11 (previously 4-85), scaling up to 19-361 Lightning damage at Gem level 20 (previously 16-302). Fire Infusion grants 100% more Damage (previously increased Damage)."
+  ],
+  "Fist of War III": [
+   "Now grants Attacks with Supported Skill are Ancestrally Boosted, no more than once every 10 seconds (previously 14)."
+  ],
+  "Flameblast": [
+   "Now has 10% more Magnitude of Damaging Ailments per Stage (previously 40%)."
+  ],
+  "Forge Hammer": [
+   "Now has an Attack Speed of 100% of Base (previously 70%), and now has 0.3 seconds Added Attack Time."
+  ],
+  "Fortress II": [
+   "No longer has Supported Skills have 20% Less Area of Effect."
+  ],
+  "Frenzied Riposte": [
+   "Now has Supported Skills cannot apply Parried."
+  ],
+  "Fresh Clip I": [
+   "Has been renamed to Fresh Clip. It now grants Supported Crossbow Skills deal 1% more Damage for each bolt Reloaded by that skill in the past 8 seconds (previously 6 seconds)."
+  ],
+  "Fresh Clip II": [
+   "Has been renamed to Rapid Clip. It now grants Supported Crossbow Skills deal 2% more Damage for each bolt Reloaded by that skill in the past 4 seconds (previously Supported Crossbow Skills deal 1% more Damage for each bolt Reloaded by that skill in the past 8 seconds)."
+  ],
+  "Frost Darts": [
+   "Now has Forks 1 Additional Time (previously Forks 2 Additional Times)."
+  ],
+  "Frost Wall": [
+   "Now has 100% increased Ice Crystal Life (previously 400%).",
+   "Now only has one Cooldown Use (previously 3). Cooldown is now 3 seconds (previously 5 seconds)."
+  ],
+  "Frostbolt": [
+   "Now has +10% chance to fire 8 additional Projectiles in a circle (previously 40% more Projectile Speed)."
+  ],
+  "Frostfire": [
+   "Now consumes all Freeze consumptions on the enemy to deal 25% more Ignite Damage, plus 25% more Ignite Damage per Freeze consumption consumed."
+  ],
+  "Frozen Spite": [
+   "Can now Support any Skill that Hits Enemies, instead of only Attacks."
+  ],
+  "Galvanic Field": [
+   "The Orb duration is now 8 seconds (previously 6)."
+  ],
+  "Gambleshot": [
+   "No longer has Projectiles from Supported Skills deal 15% Less Damage, and now has a 120% Cost Multiplier (previously 100%)."
+  ],
+  "Garukhan's Resolve": [
+   "Is now in the Combo Finisher Family. It now requires 12 Combo to use Supported Skills."
+  ],
+  "Gas Arrow": [
+   "Gas Cloud now applies a Necrotic Poison. The Explosion now deals 307-876% Attack Damage at gem levels 7-20 (previously 147-281%), and the Gas Cloud now deals 273–779% Attack Damage (previously 115-218%)."
+  ],
+  "Glacial Lance": [
+   "Now has Gains 25% of damage as extra Cold Damage (previously 20% chance to not remove Charges on use).",
+   "Explosion now deals 314-755% of Attack damage at Gem levels 7-20 (previously 307—670%)."
+  ],
+  "Haemocrystals": [
+   "No longer causes Supported Skills to consume Bleeding, and Triggers the Skill which creates the crystals when hitting a bleeding enemy instead. Is now considered a Fragment Skill and triggered Haemocrystals now behave as a Fragment. Now have a base radius of 1.5 metres (previously 1.0)."
+  ],
+  "Hammer of the Gods": [
+   "Now has Skills have a 20% Chance to not consume Glory (previously 50%).",
+   "Hammerfall duration is now unscalable."
+  ],
+  "Harmonic Remnants I": [
+   "Now grants Remnants created by Supported Skills can be collected from 40% further away (previously 35%)."
+  ],
+  "Harmonic Remnants II": [
+   "Now grants Remnants created by Supported Skills can be collected from 60% further away (previously 35%), and no longer grants 20% chance for Supported Skills to create an additional Remnant."
+  ],
+  "Heightened Charges": [
+   "Now grants Benefits from Consuming Charges for Supported Skill have 25% Chance to be doubled (previously 20%)."
+  ],
+  "Heightened Curse": [
+   "Is now a Tier 5 Support Gem."
+  ],
+  "Herald of Ash": [
+   "Now ignites as though dealing 30-49% of overkill Damage as Fire Damage at gem levels 4-20, rather than igniting for 17.67-23% of overkill damage as fire damage per second. This does not affect the basic functionality of the skill, but fixes a number of bugs that caused its ignites to not function properly."
+  ],
+  "Herald of Plague": [
+   "now spreads all regular poison on the target killed instead of only the strongest poison, but spreads each poison to a single enemy, prioritising different enemies if possible."
+  ],
+  "Hexblast": [
+   "No longer requires half of the curse's duration to have expired to target an enemy, but deals 65% less damage and has 50% less Area of Effect in this case."
+  ],
+  "Holy Descent": [
+   "Now grants Supported Skills create Consecrated Ground for 8 seconds on landing (previously 4)."
+  ],
+  "Ice Bite I": [
+   "Can now support Skills you use or Trigger yourself (previously only those you use yourself). Now has gain 25% of Damage as Cold Damage for 6 seconds on Freezing an Enemy with Supported Skills (previously 5 seconds), and now has 50% more Buff duration when Freezing a Unique Enemy."
+  ],
+  "Ice Bite II": [
+   "Can now support Skills you use or Trigger yourself (previously only those you use yourself). Now has 50% more Buff duration when Freezing a Unique Enemy."
+  ],
+  "Ice Nova": [
+   "Now has 20% chance to not consume Infusions (previously 40%)."
+  ],
+  "Ice Shot": [
+   "Now has 20% Reduced Movement Speed Penalty (previously 40%).",
+   "Now offered as a Tier 5 Skill Gem. The Shards Projectile count is no longer able to be modified. Shards now fire 7 Projectiles at all levels (previously 8-11 at gem levels 9-20)."
+  ],
+  "Ignite I": [
+   "Now grants Supported Skills have 30% more Flammability Magnitude (previously 100%), and Ignites from Supported Skills deal Damage 20% faster."
+  ],
+  "Ignite II": [
+   "Now grants Supported Skills have 40% more Flammability Magnitude (previously 150%), and Ignites from Supported Skills deal Damage 25% faster."
+  ],
+  "Ignite III": [
+   "Now grants Supported Skills have 50% more Flammability Magnitude (previously 200%), and Ignites from Supported Skills deal Damage 30% faster (previously 15%)."
+  ],
+  "Impending Doom": [
+   "Now grants Trigger Doom Blast when targets Cursed by Supported Skills are killed, instead of Trigger Doom Blast when Curses from Supported Skills expire."
+  ],
+  "Incinerate": [
+   "Now Deals 39-201.4 Fire Damage per second from Gem levels 9-20 (previously 11.2-57.6)  Now has a 50% movement speed penalty during skill use (previously 70%)."
+  ],
+  "Incision": [
+   "Can no longer be obtained."
+  ],
+  "Inexorable Critical I": [
+   "Can no longer be obtained."
+  ],
+  "Inexorable Critical II": [
+   "Can no longer be obtained."
+  ],
+  "Infernal Cry": [
+   "Now has 20% more Area of Effect (previously +3m to Radius).",
+   "Combust now deals Attack Damage based on your Weapon Damage, dealing 61-181% Attack Damage at gem levels 3-20 (previously base Fire Attack Damage)."
+  ],
+  "Inhibitor": [
+   "Has been reworked, and has been renamed to Charge Inhibitor. It now Supports any Skill you use or Trigger yourself, causing them to deal more Damage if you have a Charge, but prevents them from consuming Charges."
+  ],
+  "Innervate": [
+   "Now has Gain 25% of Damage as Lightning Damage for 5 seconds when shocking or electrocuting an enemy with Supported Skills, instead of when killing a shocked enemy."
+  ],
+  "Jagged Ground I": [
+   "Now has a Base Duration of 8 seconds (previously 4 seconds)."
+  ],
+  "Jagged Ground II": [
+   "Has been renamed to Tectonic Ground."
+  ],
+  "Leap Slam": [
+   "Now has + 0.65 seconds to Added Attack Time, plus up to 0.5 seconds based on distance travelled (previously Total Attack Time). Now has a minimum use time of 0.65 seconds."
+  ],
+  "Lightning Arrow": [
+   "Attack speed is now 100% of base (previously 90%)."
+  ],
+  "Lightning Conduit": [
+   "Now has +2 additional bolts if a Shocked enemy is in the target area (previously +4).",
+   "No longer has +1 second to Total Cast Time. Now has 2.4 seconds Cast Time (previously 1 second), and deals 49-146 Lightning Damage at Gem level 13 (previously 69-208), scaling up to 133-398 Lightning damage at Gem level 20 (previously 189-568). Added the Payoff tag, although this does not affect functionality as this skill already could not shock."
+  ],
+  "Lightning Rod": [
+   "Now has +2 to Maximum Lightning Rods (previously 20% more Attack Speed)."
+  ],
+  "Lightning Spear": [
+   "Now has Benefits from Consuming Charges have 10% chance to be doubled (previously 20%)."
+  ],
+  "Lightning Warp": [
+   "Now has 20% more Cast Speed (previously 40%).",
+   "Debuff Duration is 6 seconds (from 4 seconds)."
+  ],
+  "Living Bomb": [
+   "The Limit of 1 Active Seed is now per Enemy (previously global)."
+  ],
+  "Magma Barrier": [
+   "Now states that Modifiers to Cooldown Recovery Rate also apply to Imbuement Time, this is a descriptional change only. The charge time is now a cooldown modifiable repeat interval. Now becomes fully Imbued after 4 seconds (previously 8)."
+  ],
+  "Mana Flare": [
+   "Now only supports Skills you use yourself."
+  ],
+  "Mark for Death": [
+   "Now grants Enemies you Mark with Supported Skills take 30% increased Armour Break (previously Hits against targets Marked by Supported Skills Break Armour equal to 10% of Physical damage dealt)."
+  ],
+  "Mark for Death II": [
+   "Now grants Enemies you Mark with Supported Skills take 40% increased Armour Break (previously Hits against targets Marked by Supported Skills Break Armour equal to 15% of Physical damage dealt)."
+  ],
+  "Mirage Archer": [
+   "Now Projected Mirage, Now has 20% Increased Reservation Efficiency (previously 40%).",
+   "Has been renamed to Projected Mirage. Now has 20% Increased Reservation Efficiency (previously 40%)."
+  ],
+  "Molten Blast": [
+   "Now has an Attack Speed of 100% of Base (previously 75%), and now has 0.2 seconds Added Attack Time. Now has Ignite inflicted also Breaks Armour equal to 50% of Ignite Damage"
+  ],
+  "Morgana's Tempest": [
+   "No longer has Supported Skills have 35% less Damage."
+  ],
+  "Muster": [
+   "No longer grants Supported Minions deal 7% more Damage for each different type of Reviving Minion you have summoned. It instead now grants Supported Undead Minions deal 7% more Damage for each different type of Undead Reviving Minion you have summoned."
+  ],
+  "Mysticism I": [
+   "Has been reworked, it now grants You have Mysticism while on full Energy Shield while a Supported Skill is active. Mysticism is a buff that grants 15% more Spell Damage and Mana costs are Converted to Energy Shield costs."
+  ],
+  "Mysticism II": [
+   "Has been reworked, it now grants You have Mysticism while on full Energy Shield while a Supported Skill is active, and 35% increased effect of Mysticism while a Supported Skill is active."
+  ],
+  "Nova Projectiles II": [
+   "Has been renamed Burst Nova, and now adds a 4 second cooldown (previously 8)."
+  ],
+  "Orb of Storms": [
+   "Now offered as a Tier 5 Skill Gem (previously Tier 3)."
+  ],
+  "Overcharge": [
+   "Has been renamed to Overamplification."
+  ],
+  "Overreach": [
+   "Can no longer be obtained."
+  ],
+  "Overwhelming Presence": [
+   "Now causes Enemies in your Presence to have 18-24% less Elemental Ailment Threshold at gem levels 8-20 (previously reduced Elemental Ailment Threshold), and 19-25% less Stun Threshold (previously reduced Stun Threshold)."
+  ],
+  "Perfect Strike": [
+   "Now has 30% more Damage against Heavy Stunned enemies (previously 40% more Attack Speed).",
+   "Can now be charged while moving."
+  ],
+  "Perfection": [
+   "The Perfection buff now stacks up to 3 times (previously 4), granting 8% more Damage per stack (previously 5%)."
+  ],
+  "Persistent Ground I": [
+   "Is now a Tier 3 Support (previously Tier 2)."
+  ],
+  "Persistent Ground II": [
+   "Is now a Tier 5 Support (previously Tier 3)."
+  ],
+  "Persistent Ground III": [
+   "Can no longer be obtained."
+  ],
+  "Pin I": [
+   "Has been renamed to Pin."
+  ],
+  "Pin II": [
+   "Can no longer be obtained."
+  ],
+  "Pin III": [
+   "Can no longer be obtained."
+  ],
+  "Pinpoint Critical": [
+   "Can no longer be obtained."
+  ],
+  "Plague Bearer": [
+   "Now stores Poison over time based on the magnitudes of the Poisons you have inflicted which are affecting their targets. Damage dealt by Plague Bearer is now unscalable, since it is calculated from the Damage of Poisons, which has already been scaled once. Now stores 6% of Expected Poison Damage (previously 4%), up to 296-22886 at gem levels 4-20 (previously 197-15257). Now inflicts Necrotic Poison."
+  ],
+  "Poison Spores": [
+   "The Pustule Explosion now Deals 38-110% Attack Damage at gem levels 1-20 (previously 38-119%). Now has a Cooldown of 1 second (previously 0.1 second). The Pustule Explosion has been changed to allow for smoother progression when gaining gem levels. Previously the per level poison damage required for the pustules to detonate faster could result in players forgoing levelling up their Poison Spores support as pustules would take too long to Detonate. While this can still occur this has been significantly improved."
+  ],
+  "Poisonburst Arrow": [
+   "Poison duration is 4 seconds (previously 3)."
+  ],
+  "Potent Exposure": [
+   "Now grants 30% increased Effect of Exposure (previously 20%)."
+  ],
+  "Practical Magic I": [
+   "Now grants Gain 15% more Spell damage for 8 seconds on Heavy Stunning an enemy with Supported Skills (previously increased spell damage)."
+  ],
+  "Practical Magic II": [
+   "Can no longer be obtained."
+  ],
+  "Practiced Combo": [
+   "Now grants 50% chance to build an additional Combo on hit (previously 40%)."
+  ],
+  "Profanity II": [
+   "Has been renamed to Pervasive Profanity."
+  ],
+  "Projectile Acceleration I": [
+   "No longer grants Supported Skills have 40% more Projectile Speed. It instead now grants Supported Skills have 40% increased Projectile Speed."
+  ],
+  "Projectile Acceleration II": [
+   "Has been renamed to Phasing. It no longer grants Supported Skills have 40% more Projectile Speed, or Projectiles from Supported Skills have 40% chance to Pierce an Enemy. It instead now grants Supported Skills have 40% increased Projectile Speed, and Projectiles from Supported Skills cannot collide with enemies within 6 metres."
+  ],
+  "Projectile Acceleration III": [
+   "Can no longer be obtained."
+  ],
+  "Projectile Deceleration I": [
+   "Has been renamed Heavy Projectiles I, and now additionally grants Projectiles from Supported Skills deal 10% more Damage."
+  ],
+  "Projectile Deceleration II": [
+   "Has been renamed Heavy Projectiles II, and now additionally grants Projectiles from Supported Skills deal 15% more Damage."
+  ],
+  "Punch Through": [
+   "Now applies Easy Target at a magnitude of 15% (previously 3% per metre of Expected Knockback Distance)."
+  ],
+  "Pursuit III": [
+   "Now grants Supported Skills deal 35% more Melee Damage if you have Damaged an Enemy with a Projectile Attack Hit Recently. It no longer grants Supported Skills deal 30% more Melee Damage if you have Damaged an Enemy with a Projectile Attack Hit in the last two seconds."
+  ],
+  "Raging Cry": [
+   "Is now part of the Enraged Warcry family."
+  ],
+  "Raging Spirits": [
+   "Now available on the Witch page of the Spirit gemcutting menu instead of the Sorceress page."
+  ],
+  "Rain of Arrows": [
+   "Now fires Arrows more frequently when consuming a Frenzy Charge. The targeting behaviour has also been improved for where Arrows land."
+  ],
+  "Rake": [
+   "No longer has 100% more Magnitude of Bleeding Inflicted. Now has 0.4 seconds Added Attack Time (previously 0.4 seconds Total Attack Time).",
+   "Quality now grants Deals up to an additional 40% more damage, based on the distance travelled (previously 30%)."
+  ],
+  "Rakiata's Flow": [
+   "Now only Supports empowered Spells or Attacks (previously Supported any Skill that hit)."
+  ],
+  "Rapid Attacks II": [
+   "Now grants 20% increased Attack Speed (previously 25%)."
+  ],
+  "Rapid Attacks III": [
+   "Can no longer be obtained.",
+   "Has been renamed to Frantic Rapid Attacks."
+  ],
+  "Ratha's Assault": [
+   "Is no longer in the Rapid Attacks Category, which will allow it to be paired with Rapid Attacks Support Gems. No longer grants 10% increased Attack Speed."
+  ],
+  "Ravenous Swarm": [
+   "Swarms now attack 40% faster, and no longer expire after a Duration."
+  ],
+  "Rearm I": [
+   "Now a Tier 1 Support Gem (previously Tier 3). Now grants 25% Surpassing Chance for Hazards to rearm after they are triggered (previously 20% chance)."
+  ],
+  "Rearm II": [
+   "Now grants 35% Surpassing Chance for Hazards to rearm after they are triggered (previously 30% chance)."
+  ],
+  "Refraction III": [
+   "Has been renamed to Subjugation. It now provides Enemies within radius of Supported Banners have 2% Elemental Exposure per 1000 player Armour, up to a maximum of 50%. It no longer provides Supported Banners apply Refractive Dissolution to Enemies in their radius, or Refractive Dissolution applies 2% Elemental Exposure per 1000 player Armour, up to 80%. The maximum Elemental Exposure applied has been reduced but otherwise functions the same."
+  ],
+  "Remnant Potency I": [
+   "Now grants 25% increased Remnant Effect (previously 20%), and is now a Tier 3 Support (previously Tier 2)."
+  ],
+  "Remnant Potency II": [
+   "Has been renamed to Remnant Resonance Support. Now has 40% increased Remnant Effect occurring after 5 seconds (previously 30% after 4 seconds), and is now a Tier 5 Support (previously Tier 3)."
+  ],
+  "Remnant Potency III": [
+   "Can no longer be obtained."
+  ],
+  "Rending Apex": [
+   "Can no longer be obtained."
+  ],
+  "Retaliate I": [
+   "Has been reworked and now grants Supported Skills deal 35% more Attack Damage while you have Stun Buildup (previously Supported Skills deal up to 40% more Attack Damage, scaling up as your Stun Bar increases)."
+  ],
+  "Retaliate II": [
+   "Has been reworked and now grants Supported Skills deal 40% more Attack Damage while you have Stun Buildup (previously Supported Skills deal up to 40% more Attack Damage, scaling up as your Stun Bar increases)."
+  ],
+  "Retreat III": [
+   "Now provides Supported Skills deal 35% more Projectile Damage if you have Damaged an Enemy with a Melee Hit Recently (previously Supported Skills deal 30% more Projectile Damage if you have Damaged an Enemy with a Melee Hit in the last two seconds)."
+  ],
+  "Ricochet I": [
+   "Now grants Projectiles from Supported Skills have 75% chance to Chain an additional time from terrain (previously 40%), and now has a Cost Multiplier of 120% (previously 100%)."
+  ],
+  "Ricochet II": [
+   "Now grants Projectiles from Supported Skills have 100% chance to Chain an additional time from terrain (previously 50%), and now has a Cost Multiplier of 120% (previously 100%)."
+  ],
+  "Rip": [
+   "Now grants Remnants created this way increased Life Regeneration rate by 10% for 8 seconds when collected, up to a maximum of 100% (previously 5 seconds)."
+  ],
+  "Rising Tempest": [
+   "Now states Supported Skills deal 12% more Elemental Damage for each Elemental Type of Skills used in the past 8 seconds, rather than Supported Skills deal 12% more Elemental Damage for each Skill used Recently of a different Elemental type. The underlying functionality has not changed, but now tracks skill uses for twice as long."
+  ],
+  "Rolling Slam": [
+   "Now has 20% more Area of Effect (previously Break Armour equal to 40% of Physical Damage Dealt)."
+  ],
+  "Searing Flame I": [
+   "Now provides Supported Skills deal 10% less Damage with Hits (previously 25%), and 50% more Magnitude of Ignite inflicted with Supported Skills (previously 75% more)."
+  ],
+  "Searing Flame II": [
+   "Now provides Supported Skills deal 20% less Damage with Hits (previously 30%), and 75% more Magnitude of Ignite inflicted with Supported Skills (previously 100% more)."
+  ],
+  "Second Wind I": [
+   ", II, and III:Now specifies it Supports non-instant Skills you use yourself, instead of stating it cannot Support Meta, instant, or Triggered Skills, or Skills used by Minions. This is purely a description change."
+  ],
+  "Selfless Remnants": [
+   "Is now a Tier 5 Support (previously Tier 2)."
+  ],
+  "Shield Wall": [
+   "Now has a base attack time of 1 second (previously 1.25 seconds)."
+  ],
+  "Shockchain Arrow": [
+   "Now has 5% more Projectile Damage for each remaining Chain (previously 20% more Attack Speed)."
+  ],
+  "Shockwave Totem": [
+   "Mana cost has been reduced by 70%."
+  ],
+  "Sigil of Power": [
+   "Now lists its Limit, which could previously be increased but was not described."
+  ],
+  "Skeletal Arsonist": [
+   "s now grant 20% increased Ignite Magnitude (previously 15% increased Area of Effect).",
+   "Minions which explode due to Explosive Demise Command skill's effect are now considered detonators."
+  ],
+  "Skeletal Brute": [
+   "s now grant 25% increased Immobilisation buildup (previously 60% increased Stun buildup).",
+   "Now deals 20% more damage in general, and Command: Shattering Roar now deals 125-187 Cold Damage at Gem level 13 (previously 79-118), scaling up to 326-489 damage at Gem level 20 (previously 188-282). Additionally, its Cooldown is now 3 seconds (previously 8 seconds)."
+  ],
+  "Skeletal Cleric": [
+   "Now has Minions take 20% reduced damage (previously 40%).",
+   "s now grant 15% increased maximum Energy Shield previously 30% increased Energy Shield Recharge Rate)."
+  ],
+  "Skeletal Frost Mage": [
+   "s now grant 10% of Damage Gained as Extra Cold Damage (previously 35% increased maximum Energy Shield).",
+   "Cooldown on Command: Ice Armour is now 6 seconds (previously 12 seconds), and Ice Armour Duration is now 4 seconds (previously 6 seconds)."
+  ],
+  "Skeletal Reaver": [
+   "Now has Break Armour equal to 15% of Physical Damage Dealt (previously 30%).",
+   "s now grant 20% increased Impale Magnitude (previously 6% increased Skill Speed)."
+  ],
+  "Skeletal Sniper": [
+   "s now grant 25% chance to Pierce (previously 15% increased Projectile Speed)."
+  ],
+  "Skeletal Storm Mage": [
+   "Now has 20% Increased Minion Cast Speed (previously 30%).",
+   "s now grant 20% increased Mana Regeneration Rate (previously 25% increased Spell Damage)."
+  ],
+  "Skittering Stone I": [
+   "Skittering Stone Minions now have a duration of 20 seconds (previously 10). Each Earthen Formation created by Supported Skills now Triggers Skittering Stones when shattered (previously after killing 5 Enemies). The Minion behaviour has been improved, allowing them to aggro onto enemies more consistently."
+  ],
+  "Skittering Stone II": [
+   "Each Earthen Formation created by Supported Skills now Triggers Skittering Stones when shattered (previously after killing 5 Enemies), and Skittering Stone now creates 1 Skittering Stone (previously 2). The Minion behaviour has been improved, allowing them to aggro onto enemies more consistently."
+  ],
+  "Snap": [
+   "Now has 20% more Area of Effect (previously 100% increased Cooldown Recovery Rate).",
+   "Now has a Cast Time of 0.75 seconds (previously 0.5 seconds), and can now Consume Freeze multiple times on Rare and Unique Enemies. Now offered as a Tier 3 Skill Gem (previously Tier 5). No longer has 50% More damage with Hits for Explosions originating from a Unique Enemy."
+  ],
+  "Snipe": [
+   "Now has Does not break Stealth until released. Base Mana cost has been reduced by 50%. Icy Blast Explosions now deal 484-2337% Attack Damage at gem levels 3-20 (previously 764-3067%), and no longer has 33-50% More damage with Hits for Explosions originating from a Unique Enemy. Snipe, like other Freeze Consumption skills, can now consume Freezes multiple times on Rare and Unique Enemies."
+  ],
+  "Sniper's Mark": [
+   "Now grants 1 Frenzy Charge when the Mark is consumed on a Normal or Magic monster, 2 when Consumed on a Rare monster, and 3 when Consumed on a Unique monster."
+  ],
+  "Spark": [
+   "Now has Fires +3 Projectiles (previously +4).",
+   "Projectiles fired at the same time can Hit the same target no more than once every 1 second (previously 0.66 seconds)."
+  ],
+  "Spearfield": [
+   "Now has +20 to Maximum active spears (previously 20% more Attack Speed)."
+  ],
+  "Spectral Volley": [
+   "No longer has Supported Skills deal 60% less Damage when not fired from Spectral Projectiles, and now has Supported Skills deal 20% less Damage when fired from Spectral Projectiles (previously 20% more)."
+  ],
+  "Spiral Volley": [
+   "Now has Benefits from Consuming Charges have 10% chance to be doubled (previously 20%).",
+   "Now has +0.4 seconds Added Attack Time instead of +0.4 seconds Total Attack Time. Now has 60% more Damage per Frenzy Charge Consumed (previously 30%). Now Chains 2 times per Frenzy Charge Consumed (previously 1)."
+  ],
+  "Splinter Totem I": [
+   "No longer has Totems created by Supported Skills have 10% less Skill Speed for each time they have splintered, or Totems created by Supported Skills have 20% less maximum Life for each time they have splintered."
+  ],
+  "Splinter Totem II": [
+   "No longer has Totems created by Supported Skills have 7% less Skill Speed for each time they have splintered, or Totems created by Supported Skills have 15% less maximum Life for each time they have splintered."
+  ],
+  "Stampede": [
+   "The windup time before beginning to run has been reduced by approximately 70%. The windup time no longer scales with attack speed, matching the rest of the skill."
+  ],
+  "Stoicism I": [
+   "Now grants 4% more Damage every second (previously 1%)."
+  ],
+  "Stoicism II": [
+   "Now grants 5% more Damage every second (previously 2%)."
+  ],
+  "Stomping Ground": [
+   "Triggered Shockwaves no longer have Attack Damage of this skill is 50% of Default Attack Damage. It now instead scales with the level of the parent gem, dealing Weapon Damage of 50-156% at levels  1-20."
+  ],
+  "Storm Lance": [
+   "Frenzy Charged variant now deals 36-102% Attack Damage at Gem levels 5-20 (previously 36-91%), and the Detonation now deals 189-531% Attack Damage (previously 185-405%)."
+  ],
+  "Stormcaller Arrow": [
+   "Now has an Attack Speed of 90% of Base (previously 80%). Bolt now deals 110-367% damage at Gem level 3-20 (previously 109-281%)."
+  ],
+  "Stormfire": [
+   "Now grants Ignite on Targets Shocked by Supported Skills deals 25% of Fire Damage as Additional Lightning Damage (previously 20%)."
+  ],
+  "Streamlined Rounds": [
+   "Now grants 50% less Damage (previously 60%), and 30% less Reload Speed (previously 50%)."
+  ],
+  "Stun III": [
+   "Has been renamed to Relentless Stun."
+  ],
+  "Sunder": [
+   "Now has Inflicts Sundered Armour on hitting Fully Armour Broken targets, causing +10% additional increased Physical damage taken. (previously 20% more Attack Speed).",
+   "The animation has been changed to make it much more fluid to use. Now continues its momentum if you were using it while moving. Now has an Attack Speed of 100% of Base (previously 40%), and an Added Attack Time of 0.7 seconds, which scales with Attack Speed."
+  ],
+  "Supercharged Slam": [
+   "Now has 100% more Stun Buildup (previously 300%).",
+   "Can now be charged while moving."
+  ],
+  "Supercritical": [
+   "Now grants Supported Skills have 75% Increased Critical Damage Bonus (previously 100%)."
+  ],
+  "Swift Affliction III": [
+   "Has been renamed to Acute Affliction."
+  ],
+  "Syzygy": [
+   "Can no longer be obtained."
+  ],
+  "Tasalio's Rhythm": [
+   "Supported Skills now deal 15% more Damage for each stack of Tasalio's Rhythm (previously 10%), and have a 50% shorter Perfect Timing window for each stack of Tasalio's Rhythm (previously 30%). Now stacks up to 3 times (previously 5)."
+  ],
+  "Tectonic Slams": [
+   "Now grants 35% Less damage with Aftershocks (previously 45%)."
+  ],
+  "Temporal Chains": [
+   "Now has a Duration of 8.4-9 seconds at Gem levels 7-20 (previously 6.4-7.4)."
+  ],
+  "Thrill of the Kill": [
+   "Has been renamed to Thrill of the Kill I, and now grants Gain 25% of Damage as Lightning Damage (previously only for Attacks)."
+  ],
+  "Thrill of the Kill II": [
+   "Now grants Gain 25% of Damage as Lightning Damage (previously only for Attacks)."
+  ],
+  "Thunderous Leap": [
+   "Now has 20% chance to cause an Aftershock (previously 40%).",
+   "Now has 1.1 seconds Added Attack Time (previously 1.1 seconds Total Attack Time). Maximum travel distance reduced by 15%. Now has a minimum  use time of 0.7 seconds."
+  ],
+  "Tireless": [
+   "Now supports Skills which Empower a specific number of other Skill uses (previously only Warcries)."
+  ],
+  "Toxic Domain": [
+   "Plant skills are now overgrown when performed from within Toxic Bloom.",
+   "Toxic Pustule explosion now deals 89-138% damage at Gem levels 13-20 (previously 84-119%). Life Regeneration while in the domain is now 52.87-81.67 life per second (previously 27.27—41.67).The Pustule Explosion has also been changed to allow for smoother progression when gaining gem levels. Previously the per level poison damage required for the pustules to detonate faster could result in players forgoing levelling up their Toxic Domain as pustules would take too long to Detonate. While this can still occur this has been significantly improved."
+  ],
+  "Toxic Growth": [
+   "Now fires 4 Pustules (previously 5) with a limit of 12 (previously 5). Also now has a mana cost of 16-64 (previously 24-98). The Pustule Explosion now Deals 45-93% Attack Damage at gem levels 5-20 (previously 46-100%). Quality now grants 0-20% more magnitude of Poisons inflicted (Fires +0-1 Pustule and Limit +0-1 Pustule). The Pustule Explosion has been changed to allow for smoother progression when gaining gem levels. Previously the per level poison damage required for the pustules to detonate faster could result in players forgoing levelling up their Toxic Growth as pustules would take too long to Detonate. While this can still occur this has been significantly improved."
+  ],
+  "Trail of Caltrops": [
+   "Now creates 3 Caltrops when you Dodge or Use a Travel Skill (previously only when you Dodged)"
+  ],
+  "Twister": [
+   "Now has 20% more Duration (previously 20% more Projectile Speed).",
+   "Now deals 65-171% Attack Damage at gem levels 1-20 (previously 80-232%).",
+   "Twister's fired at the same time can Hit the same target no more than once every 1 second (previously no more than once every 0.66 seconds)."
+  ],
+  "Unearth": [
+   "Now has 30% more Minion Attack Speed (previously 50%)."
+  ],
+  "Upheaval II": [
+   "Has been renamed to Seismic Upheaval."
+  ],
+  "Urgent Totems III": [
+   "Can no longer be obtained."
+  ],
+  "Vanguard I": [
+   "Now scales with the level of the parent gem. It now grants 10-66 Guard when you Stun an enemy (previously 2 per 10 Strength), and 10-200 Guard when heavy Stunning (previously 4 per 10 Strength)."
+  ],
+  "Vanguard II": [
+   "Now scales with the level of the parent gem. It now grants 10-66 Guard when you Stun an enemy (previously 2 per 10 Strength), and 15-300 Guard when heavy Stunning (previously 6 per 10 Strength)."
+  ],
+  "Vine Arrow": [
+   "Vines duration is 12 seconds (previously 8 seconds). Poisoning the Plant causing it to deal additional Chaos Damage per second equal to 50% of Poison Damage per Second now scales up to 67% of Poison Damage per second at Level 20."
+  ],
+  "Volatility": [
+   "Can no longer be obtained, and existing items will be deleted upon logging in."
+  ],
+  "Volcanic Eruption": [
+   "The Triggered Skill no longer has Attack Damage of this skill is 20% of Default Attack Damage, instead now scaling with the level of the Supported Skill, dealing 20-62% of Weapon Damage at level 20."
+  ],
+  "Volcanic Fissure": [
+   "Now has an Attack Speed of 100% of Base (previously 80%), and now has 0.15 seconds Added Attack Time."
+  ],
+  "Volt": [
+   "Now grants 4 Voltaic Charge per meter Travelled up to a maximum of 40 (previously 2, up to a maximum of 30), and now additionally grants 1 Chain per 40 Voltaic Charge."
+  ],
+  "Voltaic Mark": [
+   "Now has Buff grants +10% of damage Gained as Lightning damage (previously 50% reduced mana cost)."
+  ],
+  "Vulnerability": [
+   "Now has 20% more Area of Effect (previously 50% reduced mana cost).",
+   "Now has a Duration of 8.4-9 seconds at Gem levels 7-20 (previously 6.4-7.4)."
+  ],
+  "Whirling Slash": [
+   "Now has Elemental Whirlwinds Gain +15% of damage as damage of the corresponding Type (previously 10% more Attack Speed)."
+  ],
+  "Whirlwind Lance": [
+   "Now has Elemental Whirlwinds Gain +15% of damage as damage of the corresponding Type (previously 50%).",
+   "Whirlwind now deals projectile damage instead of melee damage."
+  ],
+  "Wind Dancer": [
+   "Now has 40% more damage per Stage (previously 50%).",
+   "the Gale Force triggered attack no longer deals melee damage, regardless of the type of weapon you have equipped."
+  ],
+  "Wind Serpent's Fury": [
+   "Serpent now deals 258-398% damage at Gem levels 13-20 (previously 129-199%)."
+  ],
+  "Window of Opportunity II": [
+   "Now grants 45% more damage when released with Perfect Timing (previously 35%), and no longer grants Deflection Rating equal to 15% of Evasion Rating for 8 seconds."
+  ],
+  "Withering Touch": [
+   "No longer has Supported Skills deal 25% less Damage."
+  ],
+  "Xibaqua's Rending": [
+   "Explosion deals base Fire Damage equal to 10% of the Corpse's Maximum Life (previously 6%), and now has a radius of 2 metres (previously 1.5)"
+  ]
+ }
+}

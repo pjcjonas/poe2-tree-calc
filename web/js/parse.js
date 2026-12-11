@@ -1,4 +1,5 @@
-// Turns passive-tree stat text into structured modifiers for the attack damage calculator.
+// Turns passive-tree / item stat text into structured modifiers for the damage calculator and the
+// character sheet. Attack-only and spell-only modifiers carry an 'attack' / 'spell' tag.
 // Works in the browser and in Node (tests/parse_coverage.mjs).
 
 export const DMG_TYPES = ['physical', 'fire', 'cold', 'lightning', 'chaos'];
@@ -19,9 +20,12 @@ const WEAPON_WORDS = {
 };
 
 // Subjects that are never the player's own attack: lines about them are ignored.
-const NOT_PLAYER = /^(minions?|companions?|allies|your (?:undead )?minions|totems have|enemies|spells?|triggered spells|invocated spells|invocation spells|fire spells|herald skills deal .* spell)/i;
-// Damage qualifiers that mean "not an attack hit" -> ignore
-const NON_ATTACK_QUAL = new Set(['spell', 'minion', 'thorns', 'damage over time', 'bleeding', 'poison', 'ignite', 'parried', 'spell area']);
+const NOT_PLAYER = /^(minions?|companions?|allies|your (?:undead )?minions|totems have|enemies)/i;
+// Damage qualifiers that mean "not your hit" -> ignore
+const NON_ATTACK_QUAL = new Set(['minion', 'thorns', 'damage over time', 'bleeding', 'poison', 'ignite', 'parried']);
+// Stats used by the character sheet, not by the damage calculation
+export const CHAR_STATS = new Set(['life', 'lifeInc', 'mana', 'manaInc', 'es', 'esInc', 'spirit', 'spiritInc', 'res', 'maxRes',
+  'armour', 'armourInc', 'evasion', 'evasionInc', 'points']);
 
 // Text that starts a condition (only true some of the time).
 const COND_RE = /\s(while|if|when|against|for each|per|during|after|on (?:full|low)|in the past|for \d|for # seconds|near|within|that|whilst|up to|until)\b/i;
@@ -58,24 +62,28 @@ export function parseLine(rawLine) {
   }
   if ((m = L.match(/^\+(\d+) to any attributes?$/))) return [mk({ stat: 'attrAny', value: num(m[1]) })];
 
-  // ----- added damage to attacks -----
-  if ((m = L.match(/^adds (\d+) to (\d+) (physical|fire|cold|lightning|chaos) damage to attacks(.*)$/))) {
-    return [withCond(mk({ stat: 'added', type: m[3], min: num(m[1]), max: num(m[2]) }), m[4])];
+  // ----- character sheet -----
+  const charMods = parseCharLine(L, mk);
+  if (charMods) return charMods;
+
+  // ----- added damage to attacks / spells -----
+  if ((m = L.match(/^adds (\d+) to (\d+) (physical|fire|cold|lightning|chaos) damage to (attacks|spells)(.*)$/))) {
+    return [withCond(mk({ stat: 'added', type: m[3], min: num(m[1]), max: num(m[2]), tags: [m[4] === 'attacks' ? 'attack' : 'spell'] }), m[5])];
   }
 
   // ----- penetration -----
-  if ((m = L.match(/^(?:attack )?damage penetrates (\d+)% (?:of enemy )?(fire|cold|lightning|elemental) resistances?(.*)$/))) {
-    const types = m[2] === 'elemental' ? ELEMENTS : [m[2]];
-    return [withCond(mk({ stat: 'pen', types, value: num(m[1]) }), m[3])];
+  if ((m = L.match(/^(attack |spell )?damage penetrates (\d+)% (?:of enemy )?(fire|cold|lightning|elemental) resistances?(.*)$/))) {
+    const types = m[3] === 'elemental' ? ELEMENTS : [m[3]];
+    return [withCond(mk({ stat: 'pen', types, value: num(m[2]), tags: m[1] ? [m[1].trim()] : [] }), m[4])];
   }
 
   // ----- gain as extra -----
   if ((m = L.match(/^(?:(.+?) )?gains? (\d+)% of (physical |elemental |fire |cold |lightning |chaos )?damage as extra (physical|fire|cold|lightning|chaos|damage of a random element)(?: damage)?(.*)$/))) {
     const subj = (m[1] || '').trim();
-    if (/spell/.test(subj)) return [mk({ stat: 'ignored', why: 'spells only' })];
     const from = (m[3] || 'all').trim();
     const rest = m[5];
     const tags = subjectTags(subj);
+    if (tags === null) return [mk({ stat: 'ignored', why: 'not your skill' })];
     if (m[4].startsWith('damage of a random')) {
       // averaged: one third to each element
       return ELEMENTS.map((to) => withCond(mk({ stat: 'gain', from, to, value: num(m[2]) / 3, tags, note: 'random element, averaged' }), rest));
@@ -138,14 +146,39 @@ export function parseLine(rawLine) {
 // Subject phrase -> required skill tags; null if the subject is not the player's attack.
 function subjectTags(subj) {
   const s = (subj || '').toLowerCase().trim();
-  if (!s || s === 'attacks' || s === 'attack skills' || s === 'skills' || s === 'hits') return [];
-  if (/minion|companion|all(y|ies)|spell|enem|against you|stags|^•/.test(s)) return null;
+  if (!s || s === 'skills' || s === 'hits') return [];
+  if (/minion|companion|all(y|ies)|enem|against you|stags|^•/.test(s)) return null;
   if (s === 'projectiles') return ['projectile'];
   if (/^attacks used by totems$|^skills used by totems$/.test(s)) return ['totem'];
   if (/^attacks used by ballistas$/.test(s)) return ['ballista'];
-  // e.g. "empowered attacks" -> "empowered", "channelling skills" -> "channelling"
-  const t = s.replace(/\b(attacks?|skills?|which|that)\b/g, ' ').replace(/\s+/g, ' ').trim();
-  return t ? [t] : [];
+  // e.g. "empowered attacks" -> attack + "empowered", "fire spells" -> spell + "fire", "channelling skills" -> "channelling"
+  const tags = [];
+  if (/\bspells?\b/.test(s)) tags.push('spell');
+  if (/\battacks?\b|\battack (hits|skills)\b/.test(s)) tags.push('attack');
+  const t = s.replace(/\b(attacks?|spells?|skills?|hits|which|that)\b/g, ' ').replace(/\s+/g, ' ').trim();
+  if (t) tags.push(t);
+  return tags;
+}
+
+// "+50 to maximum Life", "+12% to Fire Resistance", "+30 to Spirit", ... (character sheet)
+function parseCharLine(L, mk) {
+  let m;
+  if ((m = L.match(/^\+(\d+) to maximum (life|mana|energy shield)$/))) return [mk({ stat: { life: 'life', mana: 'mana', 'energy shield': 'es' }[m[2]], value: num(m[1]) })];
+  if ((m = L.match(/^(\d+)% (increased|reduced) maximum (life|mana|energy shield)$/))) {
+    return [mk({ stat: { life: 'lifeInc', mana: 'manaInc', 'energy shield': 'esInc' }[m[3]], value: (m[2] === 'reduced' ? -1 : 1) * num(m[1]) })];
+  }
+  if ((m = L.match(/^\+(\d+) to spirit$/))) return [mk({ stat: 'spirit', value: num(m[1]) })];
+  if ((m = L.match(/^(\d+)% (increased|reduced) spirit$/))) return [mk({ stat: 'spiritInc', value: (m[2] === 'reduced' ? -1 : 1) * num(m[1]) })];
+  if ((m = L.match(/^([+-]\d+)% to (maximum )?(all elemental|fire|cold|lightning|chaos)(?: and (fire|cold|lightning|chaos))? resistances?$/))) {
+    const types = m[3] === 'all elemental' ? ELEMENTS : [m[3], m[4]].filter(Boolean);
+    return [mk({ stat: m[2] ? 'maxRes' : 'res', types, value: num(m[1]) })];
+  }
+  if ((m = L.match(/^\+(\d+) to (armour|evasion rating)$/))) return [mk({ stat: m[2] === 'armour' ? 'armour' : 'evasion', value: num(m[1]) })];
+  if ((m = L.match(/^(\d+)% (increased|reduced) (armour|evasion rating)$/))) {
+    return [mk({ stat: m[3] === 'armour' ? 'armourInc' : 'evasionInc', value: (m[2] === 'reduced' ? -1 : 1) * num(m[1]) })];
+  }
+  if ((m = L.match(/^\+(\d+) (?:weapon set )?passive skill points?$/))) return [mk({ stat: 'points', value: num(m[1]) })];
+  return null;
 }
 
 // Pull a trailing condition ("while ...", "against ...") out of the text.
@@ -163,11 +196,12 @@ function applyScope(mod, text) {
     const mm = t.match(re);
     if (mm) { fn(mm); t = t.replace(re, ' '); }
   };
-  take(/\swith attack skills\b/, () => {});
-  take(/\s(?:with|for) (?:hits and )?attacks?(?: damage)?\b/, () => {});
+  take(/\swith attack skills\b/, () => { mod.tags = [...mod.tags, 'attack']; });
+  take(/\s(?:with|for) hits and attacks?(?: damage)?\b/, () => {});
+  take(/\s(?:with|for) attacks?(?: damage)?\b/, () => { mod.tags = [...mod.tags, 'attack']; });
   take(/\son targets\b/, () => {});
   take(/\swith hits\b/, () => {});
-  take(/\s(?:with|for) spells?\b/, () => { mod.spellOnly = true; });
+  take(/\s(?:with|for) spells?(?: damage)?\b/, () => { mod.tags = [...mod.tags, 'spell']; });
   take(/\swith (one|two) handed (melee )?weapons\b/, (mm) => {
     mod.weapon = { hands: mm[1] === 'one' ? 1 : 2, melee: !!mm[2] };
   });
@@ -200,18 +234,20 @@ function finishGeneric(mod, kind, text) {
   if (cond) mod.cond = cond;
 
   let mm;
+  const tag = (...t) => { mod.tags = [...new Set([...mod.tags, ...t.filter(Boolean)])]; };
   if ((mm = left.match(/^(melee |projectile |totem )?attack speed$/))) {
-    if (mm[1]) mod.tags = [...mod.tags, mm[1].trim()];
+    tag('attack', mm[1]?.trim());
     return [{ ...mod, stat: kind === 'more' ? 'aspdMore' : 'aspd' }];
   }
+  if (left === 'cast speed') { tag('spell'); return [{ ...mod, stat: kind === 'more' ? 'aspdMore' : 'aspd' }]; }
   if (left === 'skill speed') return [{ ...mod, stat: kind === 'more' ? 'aspdMore' : 'aspd', note: 'skill speed' }];
-  if ((mm = left.match(/^(attack )?critical hit chance$/))) return [{ ...mod, stat: kind === 'more' ? 'critMore' : 'critInc' }];
-  if ((mm = left.match(/^(attack |melee |projectile )?critical damage bonus$/))) {
-    if (mm[1] && mm[1].trim() !== 'attack') mod.tags = [...mod.tags, mm[1].trim()];
+  if ((mm = left.match(/^(attack |spell )?critical hit chance$/))) { tag(mm[1]?.trim()); return [{ ...mod, stat: kind === 'more' ? 'critMore' : 'critInc' }]; }
+  if ((mm = left.match(/^(attack |melee |projectile |spell )?critical damage bonus$/))) {
+    tag(mm[1]?.trim());
     return [{ ...mod, stat: 'critBonusInc' }];
   }
-  if (/critical spell damage bonus/.test(left)) return [{ ...mod, stat: 'ignored', why: 'spells only' }];
-  if (left === 'accuracy rating') return [{ ...mod, stat: kind === 'more' ? 'accMore' : 'accInc' }];
+  if (/^critical spell damage bonus$/.test(left)) { tag('spell'); return [{ ...mod, stat: 'critBonusInc' }]; }
+  if (left === 'accuracy rating') { tag('attack'); return [{ ...mod, stat: kind === 'more' ? 'accMore' : 'accInc' }]; }
   if (/damage$/.test(left)) return finishDamage(mod, kind, left, true);
   return [{ ...mod, stat: 'unknown' }];
 }
@@ -238,11 +274,11 @@ function finishDamage(mod, kind, text, alreadyScoped = false) {
   for (const w of words) {
     if (DMG_TYPES.includes(w)) types = [w];
     else if (w === 'elemental') types = ELEMENTS;
-    else if (w === 'attack') { /* we only calculate attacks */ }
-    else if (w === 'spell' || w === 'minion' || w === 'thorns') return [{ ...mod, stat: 'ignored', why: `${w} only` }];
+    else if (w === 'attack' || w === 'spell') tags.push(w);
+    else if (w === 'minion' || w === 'thorns') return [{ ...mod, stat: 'ignored', why: `${w} only` }];
     else tags.push(w); // melee, projectile, area, totem, grenade, trap, ballista...
   }
-  return [{ ...mod, stat: kind, types, tags }];
+  return [{ ...mod, stat: kind, types, tags: [...new Set(tags)] }];
 }
 
 /** Parse every line of a node's stats. */

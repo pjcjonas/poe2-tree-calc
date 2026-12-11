@@ -1,6 +1,7 @@
-// Attack damage calculator for one weapon hit.
-// Order: weapon local mods -> skill effectiveness -> conversion -> gain as extra
-//        -> increased (one additive bucket per final type) -> more (multiplicative) -> crit -> speed -> enemy.
+// Hit damage calculator for an attack (weapon based) or a spell (base damage from the gem).
+// Order: base damage (weapon local mods, or spell base) + added -> skill effectiveness -> conversion
+//        -> gain as extra -> increased (one additive bucket per final type) -> more (multiplicative)
+//        -> crit -> speed -> enemy.
 import { DMG_TYPES, ELEMENTS } from './parse.js';
 
 // PoE2 conversion order: damage only converts "forward" along this list.
@@ -38,12 +39,13 @@ export function weaponLocal(w) {
 /** Stable key for a condition so the UI can toggle it. */
 export const condKey = (mod) => mod.cond;
 
-/** Does a parsed modifier apply to this attack? */
+/** Does a parsed modifier apply to this skill? */
 export function applies(mod, ctx) {
   if (mod.cond && !ctx.conds.has(condKey(mod))) return false;
   for (const t of mod.tags || []) if (!ctx.tags.has(t)) return false;
   const w = mod.weapon;
   if (w) {
+    if (ctx.tags.has('spell')) return false;
     if (w.tag && !ctx.weaponTags.includes(w.tag)) return false;
     if (w.hands && w.hands !== ctx.hands) return false;
     if (w.melee === true && !ctx.melee) return false;
@@ -54,7 +56,8 @@ export function applies(mod, ctx) {
 /**
  * @param mods   parsed modifiers (tree + extra), see parse.js
  * @param weapon weapon input (see weaponLocal)
- * @param skill  {effectiveness, speed, more:[%], conv:{physical:{fire:%..}}, tags:Set}
+ * @param skill  {kind:'attack'|'spell', effectiveness, speed, more:[%], conv:{physical:{fire:%..}},
+ *                base:{type:[min,max]} (spells), baseCrit (spells), castTime (spells), addTime (s added per attack)}
  * @param enemy  {res:{fire,cold,lightning,chaos}, physReduction, hitChance}
  * @param ctx    {conds:Set, tags:Set, weaponTags:[], hands, melee}
  */
@@ -64,7 +67,7 @@ export function calculate(mods, weapon, skill, enemy, ctx) {
   const S = {
     inc: Object.fromEntries(DMG_TYPES.map((t) => [t, 0])),
     more: Object.fromEntries(DMG_TYPES.map((t) => [t, 1])),
-    aspd: 0, aspdMore: 1, critInc: 0, critMore: 1, critBonusInc: 0, critBonusFlat: 0, critFlat: 0,
+    aspd: 0, aspdMore: 1, critInc: 0, critMore: 1, critBonusInc: 0, critBonusFlat: 0, critBonusMore: 1, critFlat: 0, dealNo: new Set(),
     accInc: 0, accFlat: 0, accMore: 1, pen: { fire: 0, cold: 0, lightning: 0, chaos: 0 },
     added: Object.fromEntries(DMG_TYPES.map((t) => [t, [0, 0]])),
     gains: [], convs: [], noCrit: false, onlyFire: false, cantEvade: false, accFromAttr: [],
@@ -81,13 +84,15 @@ export function calculate(mods, weapon, skill, enemy, ctx) {
       case 'critMore': S.critMore *= 1 + m.value / 100; break;
       case 'critBonusInc': S.critBonusInc += m.value; break;
       case 'critBonusFlat': S.critBonusFlat += m.value; break;
+      case 'critBonusMore': S.critBonusMore *= 1 + m.value / 100; break;
+      case 'dealNo': for (const t of m.types) S.dealNo.add(t); break;
       case 'critFlat': S.critFlat += m.value; break;
       case 'accInc': S.accInc += m.value; break;
       case 'accFlat': S.accFlat += m.value; break;
       case 'accMore': S.accMore *= 1 + m.value / 100; break;
       case 'accFromAttr': S.accFromAttr.push(m.attr); break;
       case 'pen': for (const t of m.types) S.pen[t] += m.value; break;
-      case 'added': S.added[m.type][0] += m.min; S.added[m.type][1] += m.max; break;
+      case 'added': S.added[m.type][0] += m.min || 0; S.added[m.type][1] += m.max || 0; break;
       case 'gain': S.gains.push(m); break;
       case 'conv': S.convs.push(m); break;
       case 'noCrit': S.noCrit = true; break;
@@ -97,14 +102,20 @@ export function calculate(mods, weapon, skill, enemy, ctx) {
     }
     if (counted) used.push(m);
   }
+  const spell = skill.kind === 'spell';
   // the weapon's "% increased Elemental Damage with Attacks" is a global attack modifier
-  for (const t of ELEMENTS) S.inc[t] += wl.eleAttackInc;
+  if (!spell) for (const t of ELEMENTS) S.inc[t] += wl.eleAttackInc;
 
   const eff = (skill.effectiveness ?? 100) / 100;
 
-  // 1) base damage per type: weapon + added, scaled by the skill's attack damage effectiveness
+  // 1) base damage per type: weapon (attacks) or the gem's base damage (spells), plus added damage,
+  //    scaled by the skill's damage effectiveness
+  const src = spell ? (skill.base || {}) : wl;
   const base = {};
-  for (const t of DMG_TYPES) base[t] = [(wl[t][0] + S.added[t][0]) * eff, (wl[t][1] + S.added[t][1]) * eff];
+  for (const t of DMG_TYPES) {
+    const b = src[t] || [0, 0];
+    base[t] = [(b[0] + S.added[t][0]) * eff, (b[1] + S.added[t][1]) * eff];
+  }
 
   // 2) conversion, in order; each source converts at most 100%
   const conv = {};
@@ -149,7 +160,7 @@ export function calculate(mods, weapon, skill, enemy, ctx) {
     const incMult = Math.max(0, 1 + S.inc[t] / 100);
     const mult = incMult * S.more[t] * skillMore;
     let dmg = [raw[0] * mult, raw[1] * mult];
-    if (S.onlyFire && t !== 'fire') dmg = [0, 0];
+    if ((S.onlyFire && t !== 'fire') || S.dealNo.has(t)) dmg = [0, 0];
     let mit;
     if (t === 'physical') mit = 1 - (enemy.physReduction || 0) / 100;
     else {
@@ -161,22 +172,25 @@ export function calculate(mods, weapon, skill, enemy, ctx) {
   }
 
   // 5) crit
-  let critChance = (wl.crit + S.critFlat) * (1 + S.critInc / 100) * S.critMore;
+  const baseCrit = spell ? (skill.baseCrit || 0) : wl.crit;
+  let critChance = (baseCrit + S.critFlat) * (1 + S.critInc / 100) * S.critMore;
   critChance = S.noCrit ? 0 : Math.min(100, Math.max(0, critChance));
-  const critBonus = (100 + S.critBonusFlat + wl.critBonus) * (1 + S.critBonusInc / 100);
+  const critBonus = (100 + S.critBonusFlat + (spell ? 0 : wl.critBonus)) * (1 + S.critBonusInc / 100) * S.critBonusMore;
   const critMult = 1 + (critChance / 100) * (critBonus / 100);
 
   // 6) speed and accuracy
-  const aps = wl.aps * (1 + S.aspd / 100) * S.aspdMore * ((skill.speed ?? 100) / 100);
+  const baseRate = spell ? 1 / (skill.castTime || 1) : wl.aps;
+  let aps = baseRate * (1 + S.aspd / 100) * S.aspdMore * ((skill.speed ?? 100) / 100);
+  if (skill.addTime && aps > 0) aps = 1 / (1 / aps + skill.addTime);
   const attrs = ctx.attrs || { str: 0, dex: 0, int: 0 };
   const accFromAttr = S.accFromAttr.reduce((a, k) => a + (attrs[k] || 0), 0);
   const accuracy = ((ctx.baseAccuracy || 0) + wl.acc + S.accFlat + accFromAttr) * (1 + S.accInc / 100) * S.accMore;
-  const hitChance = S.cantEvade ? 100 : Math.min(100, enemy.hitChance ?? 100);
+  const hitChance = S.cantEvade || spell ? 100 : Math.min(100, enemy.hitChance ?? 100);
 
   const avgHit = (hitMin + hitMax) / 2;
   const dps = hitMitigated * critMult * (hitChance / 100) * aps;
   return {
-    weapon: wl, perType, hitMin, hitMax, avgHit, hitMitigated,
+    weapon: wl, spell, baseCrit, perType, hitMin, hitMax, avgHit, hitMitigated,
     critChance, critBonus, critMult, aps, accuracy, hitChance, dps,
     sums: S, used,
   };

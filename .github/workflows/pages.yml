@@ -25,6 +25,7 @@ jobs:
           node-version: 22
       - run: node tests/calc_test.mjs
       - run: node tests/build_test.mjs
+      - run: node tests/gems_test.mjs
 
   deploy:
     needs: test

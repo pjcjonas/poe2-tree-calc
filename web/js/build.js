@@ -255,11 +255,17 @@ export class Build {
       if (n.asc) asc++; else main++;
       if (n.gpp) granted += n.gpp;
     }
-    return { main, asc, maxMain: MAX_POINTS + granted, maxAsc: MAX_ASC_POINTS };
+    const base = this.pointBudget ?? MAX_POINTS;
+    return { main, asc, maxMain: base + granted, maxAsc: MAX_ASC_POINTS };
   }
 
-  attributes() {
+  /** Class base attributes plus the tree's; extraMods (quest rewards, gear) are added on top. */
+  attributes(extraMods = []) {
     const a = { str: this.cls.str, dex: this.cls.dex, int: this.cls.int };
+    for (const m of extraMods) {
+      if (m.stat !== 'attr') continue;
+      if (m.attr === 'all') { a.str += m.value; a.dex += m.value; a.int += m.value; } else a[m.attr] += m.value;
+    }
     for (const id of this.alloc) {
       for (const m of this.modsFor(id)) {
         if (m.stat !== 'attr') continue;
